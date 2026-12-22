@@ -1,0 +1,2823 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>นัดไหนดี — รังสิต / ปทุมธานี</title>
+  <style>
+    /* =========================================
+       Design Tokens: Warm Terracotta & Cream
+       ========================================= */
+    :root {
+      --primary: #D95D39;
+      --primary-hover: #C04A28;
+      --primary-soft: #FFF0E8;
+      --bg-outer: #EFE3D5;
+      --bg-cream: #FFF8F2;
+      --card: #FFFFFF;
+      --border: #F0DEC9;
+      --text-dark: #3E2723;
+      --text-muted: #795548;
+      --green: #2E7D32;
+      --green-bg: #E8F5E9;
+      --green-border: #A5D6A7;
+      --amber: #F59E0B;
+      --amber-bg: #FEF3C7;
+      --amber-text: #92400E;
+      --amber-border: #FCD34D;
+      --red: #C62828;
+      --red-bg: #FFEBEE;
+      --red-border: #EF9A9A;
+      --blue-bg: #E0F2FE;
+      --blue-text: #0369A1;
+      --blue-border: #BAE6FD;
+      --purple-bg: #F3E8FF;
+      --purple-text: #6B21A8;
+      --purple-border: #D8B4FE;
+      --gray-bg: #F1F5F9;
+      --gray-text: #334155;
+      --gray-border: #CBD5E1;
+      --shadow-sm: 0 2px 8px rgba(62, 39, 35, 0.06);
+      --shadow-md: 0 10px 26px rgba(62, 39, 35, 0.14);
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Thai", "Sarabun", sans-serif;
+      background-color: var(--bg-outer);
+      color: var(--text-dark);
+      line-height: 1.5;
+    }
+
+    .app-shell {
+      max-width: 480px;
+      margin: 0 auto;
+      min-height: 100vh;
+      background-color: var(--bg-cream);
+      box-shadow: var(--shadow-md);
+      position: relative;
+      padding-bottom: 96px;
+    }
+
+    /* Header */
+    .app-header {
+      background: linear-gradient(135deg, var(--primary) 0%, #E8743B 100%);
+      color: #FFFFFF;
+      padding: 16px 16px 18px;
+      border-bottom-left-radius: 22px;
+      border-bottom-right-radius: 22px;
+      box-shadow: 0 4px 16px rgba(217, 93, 57, 0.28);
+    }
+
+    .header-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .brand-logo {
+      width: 44px;
+      height: 44px;
+      border-radius: 13px;
+      background: rgba(255, 255, 255, 0.22);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-size: 18px;
+      font-weight: 800;
+      line-height: 1.2;
+    }
+
+    .brand-subtitle {
+      font-size: 12px;
+      opacity: 0.92;
+    }
+
+    .btn-help {
+      background: rgba(255, 255, 255, 0.22);
+      color: #FFFFFF;
+      border: 1.5px solid rgba(255, 255, 255, 0.6);
+      border-radius: 999px;
+      padding: 7px 13px;
+      font-size: 12.5px;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .btn-help:active {
+      transform: scale(0.95);
+    }
+
+    /* Mode Switcher */
+    .mode-switch {
+      background: rgba(62, 39, 35, 0.22);
+      padding: 4px;
+      border-radius: 999px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4px;
+      margin-top: 14px;
+    }
+
+    .mode-btn {
+      border: none;
+      background: transparent;
+      color: rgba(255, 255, 255, 0.95);
+      padding: 9px 8px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .mode-btn.active {
+      background: var(--card);
+      color: var(--primary);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.14);
+    }
+
+    /* Seller Account Bar */
+    .seller-auth-bar {
+      display: none;
+      margin-top: 10px;
+      background: rgba(255, 255, 255, 0.96);
+      color: var(--text-dark);
+      border-radius: 12px;
+      padding: 8px 11px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      box-shadow: 0 2px 8px rgba(62, 39, 35, 0.12);
+    }
+
+    .seller-auth-bar.show {
+      display: flex;
+    }
+
+    .seller-auth-text {
+      font-size: 12px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .btn-auth-login {
+      background: var(--primary);
+      color: #FFFFFF;
+      border: none;
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .btn-auth-login:active {
+      transform: scale(0.95);
+    }
+
+    .btn-auth-logout {
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      font-size: 11.5px;
+      font-weight: 700;
+      text-decoration: underline;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    /* Main Content */
+    .content {
+      padding: 14px 16px;
+    }
+
+    /* Offline Weather Bar */
+    .weather-bar {
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 11px 12px;
+      margin-bottom: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .weather-bar-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .weather-bar-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: var(--primary-soft);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      flex-shrink: 0;
+    }
+
+    .weather-bar-temp {
+      font-size: 14.5px;
+      font-weight: 800;
+      line-height: 1.2;
+    }
+
+    .weather-bar-desc {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--primary);
+      margin-top: 1px;
+    }
+
+    .weather-bar-sub {
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .btn-weather-toggle {
+      background: var(--primary-soft);
+      color: var(--primary);
+      border: 1.5px solid #F6C3AF;
+      border-radius: 999px;
+      padding: 6px 11px;
+      font-size: 11.5px;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .btn-weather-toggle:active {
+      transform: scale(0.95);
+    }
+
+    /* Search + Near Me Row */
+    .search-row {
+      display: flex;
+      gap: 8px;
+      align-items: stretch;
+      margin-bottom: 8px;
+    }
+
+    .search-box {
+      position: relative;
+      flex: 1;
+      min-width: 0;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 11px 36px 11px 36px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border);
+      background: var(--card);
+      font-size: 13.5px;
+      color: var(--text-dark);
+      outline: none;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .search-input:focus {
+      border-color: var(--primary);
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 11px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 14px;
+      color: var(--text-muted);
+      pointer-events: none;
+    }
+
+    .search-clear-btn {
+      position: absolute;
+      right: 8px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 24px;
+      height: 24px;
+      border-radius: 999px;
+      border: none;
+      background: var(--border);
+      color: var(--text-dark);
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      display: none;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .search-clear-btn.show {
+      display: flex;
+    }
+
+    .btn-nearby-toggle {
+      background: var(--card);
+      color: var(--primary);
+      border: 1.5px solid var(--primary);
+      border-radius: 12px;
+      padding: 0 11px;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      box-shadow: var(--shadow-sm);
+      flex-shrink: 0;
+      transition: all 0.15s ease;
+    }
+
+    .btn-nearby-toggle:active {
+      transform: scale(0.96);
+    }
+
+    .btn-nearby-toggle.active {
+      background: var(--primary);
+      color: #FFFFFF;
+    }
+
+    /* Horizontal Location Picker Bar */
+    .location-picker-wrap {
+      display: none;
+      background: var(--blue-bg);
+      border: 1.5px solid var(--blue-border);
+      border-radius: 12px;
+      padding: 8px 10px;
+      margin-bottom: 10px;
+    }
+
+    .location-picker-wrap.show {
+      display: block;
+    }
+
+    .location-picker-label {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #0C4A6E;
+      margin-bottom: 6px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .location-picker-scroll {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .location-picker-scroll::-webkit-scrollbar {
+      height: 0;
+    }
+
+    .loc-chip {
+      background: #FFFFFF;
+      color: #0369A1;
+      border: 1.5px solid var(--blue-border);
+      border-radius: 999px;
+      padding: 5px 11px;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .loc-chip.active {
+      background: #0284C7;
+      color: #FFFFFF;
+      border-color: #0284C7;
+    }
+
+    /* Multi-select Filter Chips */
+    .filter-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+      font-size: 11.5px;
+      color: var(--text-muted);
+    }
+
+    .btn-clear-filters {
+      background: var(--primary-soft);
+      border: 1px solid #F6C3AF;
+      color: var(--primary);
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+      padding: 2px 9px;
+      border-radius: 999px;
+      display: none;
+    }
+
+    .btn-clear-filters.show {
+      display: inline-block;
+    }
+
+    .chips-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-bottom: 14px;
+    }
+
+    .chip {
+      border: 1.5px solid var(--border);
+      background: var(--card);
+      color: var(--text-muted);
+      border-radius: 999px;
+      padding: 6px 11px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      transition: all 0.15s ease;
+    }
+
+    .chip:active {
+      transform: scale(0.95);
+    }
+
+    .chip.active {
+      background: var(--primary);
+      color: #FFFFFF;
+      border-color: var(--primary);
+      box-shadow: 0 2px 8px rgba(217, 93, 57, 0.28);
+    }
+
+    /* Section Headings */
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin: 10px 0 8px;
+    }
+
+    .section-title {
+      font-size: 15px;
+      font-weight: 800;
+    }
+
+    .section-meta {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    /* Inline SVG Map */
+    .map-card {
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 14px;
+    }
+
+    .map-svg {
+      width: 100%;
+      height: 195px;
+      display: block;
+      background: #F4E9DD;
+    }
+
+    .map-pin-group {
+      cursor: pointer;
+    }
+
+    .map-legend {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 12px;
+      font-size: 11px;
+      color: var(--text-muted);
+      background: #FFF9F2;
+      border-top: 1px solid var(--border);
+    }
+
+    /* Market Cards */
+    .market-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .market-card {
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      box-shadow: var(--shadow-sm);
+      cursor: pointer;
+      transition: transform 0.12s ease, border-color 0.15s ease;
+    }
+
+    .market-card:active {
+      transform: scale(0.985);
+      border-color: var(--primary);
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .card-title {
+      font-size: 16px;
+      font-weight: 800;
+      margin-bottom: 3px;
+    }
+
+    .card-meta {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      margin-bottom: 2px;
+    }
+
+    .card-thumb {
+      width: 50px;
+      height: 50px;
+      border-radius: 13px;
+      background: var(--primary-soft);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 25px;
+      flex-shrink: 0;
+    }
+
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-top: 9px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+    }
+
+    .badge-open { background: var(--green-bg); color: var(--green); border-color: var(--green-border); }
+    .badge-closed { background: var(--red-bg); color: var(--red); border-color: var(--red-border); }
+    .badge-distance { background: var(--blue-bg); color: var(--blue-text); border-color: var(--blue-border); }
+    .badge-indoor { background: var(--blue-bg); color: var(--blue-text); border-color: var(--blue-border); }
+    .badge-outdoor { background: #FFEDD5; color: #9A3412; border-color: #FDBA74; }
+    .badge-hybrid { background: var(--green-bg); color: var(--green); border-color: var(--green-border); }
+    .badge-night { background: var(--purple-bg); color: var(--purple-text); border-color: var(--purple-border); }
+    .badge-day { background: var(--amber-bg); color: var(--amber-text); border-color: var(--amber-border); }
+    .badge-parking-free { background: var(--green-bg); color: var(--green); border-color: var(--green-border); }
+    .badge-parking-paid { background: var(--amber-bg); color: var(--amber-text); border-color: var(--amber-border); }
+    .badge-parking-street { background: var(--gray-bg); color: var(--gray-text); border-color: var(--gray-border); }
+    .badge-weather-sunny { background: #FEF9C3; color: #854D0E; border-color: #FDE047; }
+    .badge-weather-cloudy { background: #F1F5F9; color: #334155; border-color: #CBD5E1; }
+    .badge-weather-rainy { background: #DBEAFE; color: #1E40AF; border-color: #93C5FD; }
+    .badge-match { background: var(--primary); color: #FFFFFF; border-color: var(--primary); }
+
+    .match-pill {
+      margin-top: 8px;
+      background: var(--primary-soft);
+      border: 1px solid #F6C3AF;
+      color: var(--primary);
+      border-radius: 10px;
+      padding: 6px 10px;
+      font-size: 12px;
+      font-weight: 700;
+      line-height: 1.4;
+      word-break: break-word;
+    }
+
+    .card-footer {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 9px;
+      padding-top: 8px;
+      border-top: 1px dashed var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .card-cta {
+      color: var(--primary);
+      font-weight: 800;
+      font-size: 12px;
+      white-space: nowrap;
+    }
+
+    .card-footer-actions {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .btn-nav-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      background: var(--blue-bg);
+      color: var(--blue-text);
+      border: 1px solid var(--blue-border);
+      border-radius: 999px;
+      padding: 4px 9px;
+      font-size: 11px;
+      font-weight: 700;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: transform 0.12s ease;
+    }
+
+    .btn-nav-pill:active {
+      transform: scale(0.95);
+    }
+
+    .btn-maps-full {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      width: 100%;
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: #0284C7;
+      color: #FFFFFF;
+      font-size: 13px;
+      font-weight: 800;
+      text-decoration: none;
+      box-shadow: 0 3px 10px rgba(2, 132, 199, 0.25);
+      transition: transform 0.12s ease, background 0.15s ease;
+    }
+
+    .btn-maps-full:active {
+      transform: scale(0.98);
+      background: #0369A1;
+    }
+
+    .empty-state {
+      background: var(--card);
+      border: 1.5px dashed var(--border);
+      border-radius: var(--radius-md);
+      padding: 28px 16px;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 13.5px;
+    }
+
+    /* Floating Action Button (Seller Mode Only) */
+    .fab {
+      position: fixed;
+      bottom: 18px;
+      right: max(16px, calc(50% - 224px));
+      background: linear-gradient(135deg, var(--primary) 0%, #E8743B 100%);
+      color: #FFFFFF;
+      border: none;
+      border-radius: 999px;
+      padding: 13px 18px;
+      font-size: 14px;
+      font-weight: 800;
+      box-shadow: 0 6px 20px rgba(217, 93, 57, 0.36);
+      cursor: pointer;
+      z-index: 40;
+      display: none;
+    }
+
+    .fab.show {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .fab:active {
+      transform: scale(0.95);
+    }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(62, 39, 35, 0.56);
+      z-index: 100;
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-backdrop.center {
+      align-items: center;
+      padding: 16px;
+    }
+
+    .modal-sheet {
+      background: var(--bg-cream);
+      width: 100%;
+      max-width: 480px;
+      max-height: 92vh;
+      border-top-left-radius: 22px;
+      border-top-right-radius: 22px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 -8px 24px rgba(0, 0, 0, 0.18);
+    }
+
+    .modal-card {
+      background: var(--card);
+      width: 100%;
+      max-width: 420px;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: var(--shadow-md);
+      max-height: 90vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .modal-header {
+      background: var(--card);
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .modal-title {
+      font-size: 16px;
+      font-weight: 800;
+    }
+
+    .btn-close {
+      width: 32px;
+      height: 32px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg-cream);
+      color: var(--text-dark);
+      font-size: 16px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .modal-body {
+      padding: 14px 16px 24px;
+      overflow-y: auto;
+    }
+
+    /* Detail Summary Boxes */
+    .info-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 12px;
+      margin-bottom: 14px;
+    }
+
+    .summary-box {
+      border-radius: var(--radius-sm);
+      padding: 9px 12px;
+      font-size: 12.5px;
+      margin-top: 8px;
+      line-height: 1.45;
+      border: 1px solid transparent;
+    }
+
+    .summary-box.indoor { background: var(--blue-bg); color: #0C4A6E; border-color: var(--blue-border); }
+    .summary-box.outdoor { background: #FFEDD5; color: #9A3412; border-color: #FDBA74; }
+    .summary-box.hybrid { background: var(--green-bg); color: #1B5E20; border-color: var(--green-border); }
+    .summary-box.parking-free { background: var(--green-bg); color: #1B5E20; border-color: var(--green-border); }
+    .summary-box.parking-paid { background: var(--amber-bg); color: var(--amber-text); border-color: var(--amber-border); }
+    .summary-box.parking-street { background: var(--gray-bg); color: var(--gray-text); border-color: var(--gray-border); }
+    .summary-box.weather-safe { background: var(--green-bg); color: #1B5E20; border-color: var(--green-border); }
+    .summary-box.weather-warn { background: var(--amber-bg); color: var(--amber-text); border-color: var(--amber-border); }
+    .summary-box.weather-alert { background: var(--red-bg); color: var(--red); border-color: var(--red-border); }
+
+    /* Crowd-sourced Weather Report Controls */
+    .weather-report-bar {
+      margin-top: 8px;
+      padding: 8px 10px;
+      background: #FFFDFB;
+      border: 1px dashed var(--border);
+      border-radius: 10px;
+    }
+
+    .weather-report-label {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .weather-report-btns {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+    }
+
+    .btn-weather-report {
+      padding: 7px 4px;
+      border-radius: 8px;
+      border: 1.5px solid var(--border);
+      background: #FFFFFF;
+      color: var(--text-dark);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-weather-report:active {
+      transform: scale(0.95);
+    }
+
+    .btn-weather-report.active {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    /* Stall Layout Map (Seller Only) */
+    .stall-section {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 12px;
+      margin-bottom: 14px;
+    }
+
+    .map-status-banner {
+      border-radius: 10px;
+      padding: 8px 10px;
+      margin-bottom: 10px;
+      font-size: 12px;
+      line-height: 1.45;
+      border: 1px solid transparent;
+    }
+
+    .map-status-banner.unverified {
+      background: var(--amber-bg);
+      color: var(--amber-text);
+      border-color: var(--amber-border);
+    }
+
+    .map-status-banner.verified {
+      background: var(--green-bg);
+      color: #1B5E20;
+      border-color: var(--green-border);
+    }
+
+    .map-status-title {
+      font-weight: 800;
+    }
+
+    .owner-toggle-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      background: var(--bg-cream);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 10px;
+      margin-bottom: 10px;
+    }
+
+    .owner-toggle-label { font-size: 12.5px; font-weight: 800; }
+    .owner-toggle-sub { font-size: 11px; color: var(--text-muted); }
+
+    .switch {
+      position: relative;
+      display: inline-block;
+      width: 44px;
+      height: 24px;
+      flex-shrink: 0;
+    }
+
+    .switch input { opacity: 0; width: 0; height: 0; }
+
+    .slider {
+      position: absolute;
+      cursor: pointer;
+      inset: 0;
+      background-color: #CBD5E1;
+      border-radius: 999px;
+      transition: 0.2s;
+    }
+
+    .slider:before {
+      position: absolute;
+      content: "";
+      height: 18px;
+      width: 18px;
+      left: 3px;
+      bottom: 3px;
+      background-color: #FFFFFF;
+      border-radius: 50%;
+      transition: 0.2s;
+    }
+
+    .switch input:checked + .slider { background-color: var(--primary); }
+    .switch input:checked + .slider:before { transform: translateX(20px); }
+
+    .custom-map-upload { display: none; margin-bottom: 10px; }
+    .custom-map-upload.show { display: block; }
+
+    .custom-map-preview {
+      width: 100%;
+      max-height: 180px;
+      object-fit: cover;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      margin-top: 8px;
+      display: none;
+    }
+
+    .zone-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin: 8px 0 6px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .stall-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+
+    .stall-btn {
+      border-radius: 10px;
+      padding: 8px 4px;
+      text-align: center;
+      cursor: pointer;
+      border: 1.5px solid transparent;
+    }
+
+    .stall-btn:active { transform: scale(0.95); }
+    .stall-btn.available { background: var(--green-bg); color: var(--green); border-color: var(--green-border); }
+    .stall-btn.booked { background: var(--red-bg); color: var(--red); border-color: var(--red-border); opacity: 0.85; }
+    .stall-id { font-size: 13px; font-weight: 800; }
+    .stall-price { font-size: 10.5px; margin-top: 1px; }
+
+    .walkway {
+      text-align: center;
+      font-size: 11px;
+      color: var(--text-muted);
+      background: #F4EDE4;
+      border-radius: 6px;
+      padding: 4px;
+      margin: 8px 0;
+    }
+
+    .stall-detail-box {
+      margin-top: 10px;
+      background: var(--bg-cream);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px;
+      font-size: 12.5px;
+      display: none;
+    }
+
+    .stall-detail-box.show { display: block; }
+
+    .action-row {
+      display: flex;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .btn-call, .btn-line {
+      flex: 1;
+      text-align: center;
+      padding: 8px;
+      border-radius: 8px;
+      font-size: 12.5px;
+      font-weight: 700;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+    }
+
+    .btn-call { background: var(--primary); color: #FFFFFF; }
+    .btn-line { background: #06C755; color: #FFFFFF; }
+
+    /* Market Rules (Seller Only & Conditional) */
+    .rules-section {
+      background: var(--amber-bg);
+      border: 1.5px solid var(--amber-border);
+      border-radius: var(--radius-md);
+      padding: 12px;
+      margin-bottom: 14px;
+    }
+
+    .rules-title {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--amber-text);
+      margin-bottom: 6px;
+    }
+
+    .rules-list {
+      margin: 0 0 0 18px;
+      padding: 0;
+      font-size: 12.5px;
+      color: var(--text-dark);
+      line-height: 1.55;
+    }
+
+    .rules-list li {
+      margin-bottom: 4px;
+    }
+
+    /* Vendors */
+    .vendor-section {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 12px;
+    }
+
+    .vendor-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .vendor-card {
+      background: var(--bg-cream);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .vendor-card.search-match {
+      background: var(--primary-soft);
+      border: 1.5px solid var(--primary);
+      box-shadow: 0 2px 10px rgba(217, 93, 57, 0.14);
+    }
+
+    .vendor-name { font-size: 13.5px; font-weight: 700; }
+    .vendor-menu { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
+
+    /* Forms */
+    .form-group { margin-bottom: 12px; }
+    .form-label { display: block; font-size: 12.5px; font-weight: 700; margin-bottom: 5px; }
+    .form-control {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      font-size: 13.5px;
+      color: var(--text-dark);
+      background: #FFFFFF;
+      outline: none;
+      font-family: inherit;
+    }
+    .form-control:focus { border-color: var(--primary); }
+
+    .selector-grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+    .selector-grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+
+    .select-btn {
+      padding: 9px 6px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      background: #FFFFFF;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-muted);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      text-align: center;
+    }
+
+    .select-btn.active {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    .btn-primary {
+      width: 100%;
+      background: linear-gradient(135deg, var(--primary) 0%, #E8743B 100%);
+      color: #FFFFFF;
+      border: none;
+      border-radius: 12px;
+      padding: 12px;
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-hover);
+    }
+
+    .btn-secondary {
+      width: 100%;
+      background: var(--primary-soft);
+      color: var(--primary);
+      border: 1px solid #F6C3AF;
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+
+    .btn-line-login {
+      width: 100%;
+      background: #06C755;
+      color: #FFFFFF;
+      border: none;
+      border-radius: 12px;
+      padding: 12px;
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+      margin-bottom: 12px;
+      box-shadow: 0 3px 10px rgba(6, 199, 85, 0.25);
+    }
+
+    .auth-divider {
+      text-align: center;
+      font-size: 11.5px;
+      color: var(--text-muted);
+      margin: 8px 0 12px;
+      position: relative;
+    }
+
+    .auth-divider::before,
+    .auth-divider::after {
+      content: "";
+      position: absolute;
+      top: 50%;
+      width: 36%;
+      height: 1px;
+      background: var(--border);
+    }
+    .auth-divider::before { left: 0; }
+    .auth-divider::after { right: 0; }
+
+    /* Help Cheat Sheet */
+    .help-section {
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 10px;
+      border: 1px solid transparent;
+    }
+    .help-section.buyer { background: var(--blue-bg); border-color: var(--blue-border); color: #0C4A6E; }
+    .help-section.seller { background: #FFEDD5; border-color: #FDBA74; color: #9A3412; }
+    .help-section.owner { background: var(--green-bg); border-color: var(--green-border); color: #1B5E20; }
+    .help-section h4 { font-size: 13.5px; font-weight: 800; margin-bottom: 4px; }
+    .help-section p { font-size: 12.5px; line-height: 1.5; }
+
+    /* Onboarding */
+    .onboard-body { padding: 26px 20px 20px; text-align: center; }
+    .onboard-badge {
+      display: inline-block;
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-size: 11.5px;
+      font-weight: 800;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    .onboard-emoji { font-size: 50px; margin-bottom: 10px; }
+    .onboard-title { font-size: 18px; font-weight: 800; margin-bottom: 8px; }
+    .onboard-desc { font-size: 13.5px; color: var(--text-muted); line-height: 1.55; min-height: 70px; }
+    .onboard-dots { display: flex; justify-content: center; gap: 6px; margin: 18px 0 16px; }
+    .dot { width: 8px; height: 8px; border-radius: 999px; background: var(--border); transition: all 0.2s ease; }
+    .dot.active { width: 22px; background: var(--primary); }
+    .onboard-actions { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .btn-text { background: none; border: none; color: var(--text-muted); font-size: 13px; font-weight: 700; cursor: pointer; padding: 8px; }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      top: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--text-dark);
+      color: #FFFFFF;
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      z-index: 200;
+      display: none;
+      box-shadow: var(--shadow-md);
+      max-width: 90%;
+      text-align: center;
+    }
+    .toast.show { display: block; }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Header -->
+    <header class="app-header">
+      <div class="header-top">
+        <div class="brand-group">
+          <div class="brand-logo">🛍️</div>
+          <div>
+            <div class="brand-title">นัดไหนดี — รังสิต / ปทุมธานี</div>
+            <div class="brand-subtitle">ศูนย์รวมตลาดนัดและข้อมูลพื้นที่ขาย</div>
+          </div>
+        </div>
+        <button type="button" class="btn-help" onclick="openHelpModal()">? วิธีใช้</button>
+      </div>
+
+      <!-- Mode Switcher -->
+      <div class="mode-switch">
+        <button type="button" id="btn-mode-buyer" class="mode-btn active" onclick="setMode('buyer')">🛍️ ฉันจะไปเดินซื้อ</button>
+        <button type="button" id="btn-mode-seller" class="mode-btn" onclick="setMode('seller')">🏪 ฉันจะไปขายของ</button>
+      </div>
+
+      <!-- Seller Account Bar (Visible ONLY in Seller Mode) -->
+      <div id="seller-auth-bar" class="seller-auth-bar">
+        <div id="seller-auth-status" class="seller-auth-text">สำหรับแม่ค้า / เจ้าของตลาด</div>
+        <button type="button" id="seller-auth-action" class="btn-auth-login" onclick="openLoginModal()">เข้าสู่ระบบ</button>
+      </div>
+    </header>
+
+    <main class="content">
+      <!-- 100% Offline Weather Bar -->
+      <section class="weather-bar" aria-label="สภาพอากาศจำลองโซนรังสิต ปทุมธานี">
+        <div class="weather-bar-left">
+          <div class="weather-bar-icon" id="wb-icon">☀️</div>
+          <div>
+            <div class="weather-bar-temp" id="wb-temp">32°C • ปทุมธานี / รังสิต</div>
+            <div class="weather-bar-desc" id="wb-desc">ท้องฟ้าแจ่มใส</div>
+            <div class="weather-bar-sub" id="wb-sub">โอกาสฝนตก 10% (ข้อมูลจำลองออฟไลน์)</div>
+          </div>
+        </div>
+        <button type="button" class="btn-weather-toggle" onclick="cycleRegionalWeather()">สลับอากาศ</button>
+      </section>
+
+      <!-- Search Bar + Near Me Toggle -->
+      <div class="search-row">
+        <div class="search-box">
+          <span class="search-icon">🔍</span>
+          <input
+            type="text"
+            id="search-input"
+            class="search-input"
+            placeholder="ค้นหาตลาด, ทำเล, ร้าน หรือของกิน..."
+            oninput="handleSearchInput()"
+          />
+          <button
+            type="button"
+            id="search-clear-btn"
+            class="search-clear-btn"
+            onclick="clearSearch()"
+            aria-label="ล้างคำค้นหา"
+          >✕</button>
+        </div>
+        <button
+          type="button"
+          id="btn-nearby-toggle"
+          class="btn-nearby-toggle"
+          onclick="toggleNearMeMode()"
+        >📍 ตลาดใกล้ฉัน</button>
+      </div>
+
+      <!-- Horizontal Location Picker Bar (Shown when Near Me is active) -->
+      <div id="location-picker-wrap" class="location-picker-wrap">
+        <div class="location-picker-label">
+          <span id="location-picker-title">📍 เรียงจาก: ฟิวเจอร์พาร์ค รังสิต</span>
+          <button type="button" class="btn-text" style="padding:0; font-size:11px; color:#C62828;" onclick="disableNearMeMode()">ปิด</button>
+        </div>
+        <div class="location-picker-scroll" id="location-picker-scroll">
+          <button type="button" class="loc-chip active" data-loc="future" onclick="selectLocationPreset('future')">ฟิวเจอร์พาร์ค รังสิต</button>
+          <button type="button" class="loc-chip" data-loc="klong3" onclick="selectLocationPreset('klong3')">คลองสาม</button>
+          <button type="button" class="loc-chip" data-loc="lamlukka6" onclick="selectLocationPreset('lamlukka6')">ลำลูกกา คลอง 6</button>
+          <button type="button" class="loc-chip" data-loc="tu" onclick="selectLocationPreset('tu')">ม.ธรรมศาสตร์ รังสิต</button>
+          <button type="button" class="loc-chip" data-loc="gps" onclick="useRealGpsLocation()">📡 ใช้ GPS จริง</button>
+        </div>
+      </div>
+
+      <!-- Multi-Select Filter Chips -->
+      <div class="filter-meta">
+        <span id="filter-status-text">กดเลือกกรองได้หลายแท็กพร้อมกัน</span>
+        <button type="button" id="btn-clear-filters" class="btn-clear-filters" onclick="resetFilters()">ล้างตัวกรอง</button>
+      </div>
+      <div class="chips-wrap" id="filter-chips">
+        <button type="button" class="chip" data-tag="indoor" onclick="toggleFilter('indoor')">🏢 ในร่ม / มีหลังคา</button>
+        <button type="button" class="chip" data-tag="outdoor" onclick="toggleFilter('outdoor')">☀️ กลางแจ้ง</button>
+        <button type="button" class="chip" data-tag="night" onclick="toggleFilter('night')">🌙 ตลาดกลางคืน</button>
+        <button type="button" class="chip" data-tag="day" onclick="toggleFilter('day')">☀️ ตลาดเช้า/กลางวัน</button>
+        <button type="button" class="chip" data-tag="free" onclick="toggleFilter('free')">🅿️ ลานจอดรถฟรี</button>
+        <button type="button" class="chip" data-tag="has_parking" onclick="toggleFilter('has_parking')">🅿️ มีลานจอดรถ</button>
+      </div>
+
+      <!-- Inline SVG Interactive Map -->
+      <div class="section-head">
+        <div class="section-title">🗺️ แผนที่ตลาดนัดรังสิต-ปทุมธานี</div>
+        <div class="section-meta">แตะหมุดเพื่อดูตลาด</div>
+      </div>
+      <div class="map-card">
+        <svg id="svg-map" class="map-svg" viewBox="0 0 400 200" xmlns="http://www.w3.org/2000/svg">
+          <rect x="0" y="0" width="400" height="200" fill="#F4E9DD" />
+          <path d="M0 120 Q130 106 260 122 T400 108" stroke="#93C5FD" stroke-width="10" fill="none" opacity="0.85" />
+          <text x="12" y="138" font-size="9" fill="#1D4ED8" font-weight="600">คลองรังสิตประยูรศักดิ์</text>
+          <path d="M110 0 L145 200" stroke="#FFFFFF" stroke-width="7" fill="none" />
+          <text x="118" y="16" font-size="9" fill="#795548" font-weight="600">ถ.พหลโยธิน</text>
+          <path d="M270 0 L262 200" stroke="#FFFFFF" stroke-width="5" fill="none" />
+          <text x="276" y="18" font-size="9" fill="#795548" font-weight="600">ถ.คลองสาม</text>
+          <path d="M342 0 L330 200" stroke="#FFFFFF" stroke-width="5" fill="none" />
+          <text x="344" y="18" font-size="8.5" fill="#795548" font-weight="600">ลำลูกกา</text>
+          <g id="map-pins-layer"></g>
+        </svg>
+        <div class="map-legend">
+          <span>🟢 เปิดวันนี้</span>
+          <span>🔴 ปิดวันนี้</span>
+        </div>
+      </div>
+
+      <!-- Market List -->
+      <div class="section-head">
+        <div class="section-title" id="list-heading">📍 ตลาดนัดแนะนำใกล้คุณ</div>
+        <div class="section-meta" id="market-count">0 ตลาด</div>
+      </div>
+      <div class="market-list" id="market-list"></div>
+    </main>
+
+    <!-- Floating Add Market Button (Seller Mode Only) -->
+    <button type="button" id="fab-add-market" class="fab" onclick="openAddMarketModal()">+ เพิ่มตลาดใหม่</button>
+  </div>
+
+  <!-- 1. First-Time 3-Step Onboarding Modal -->
+  <div id="onboarding-modal" class="modal-backdrop center">
+    <div class="modal-card">
+      <div class="onboard-body">
+        <div class="onboard-badge" id="ob-step-badge">ขั้นตอนที่ 1 / 3</div>
+        <div class="onboard-emoji" id="ob-emoji">🛍️</div>
+        <div class="onboard-title" id="ob-title">สำหรับคนเดินซื้อ</div>
+        <div class="onboard-desc" id="ob-desc"></div>
+        <div class="onboard-dots">
+          <div class="dot active" id="ob-dot-0"></div>
+          <div class="dot" id="ob-dot-1"></div>
+          <div class="dot" id="ob-dot-2"></div>
+        </div>
+        <div class="onboard-actions">
+          <button type="button" class="btn-text" onclick="finishOnboarding()">ข้าม</button>
+          <div style="display:flex; gap:6px;">
+            <button type="button" id="ob-btn-back" class="btn-text" style="display:none;" onclick="prevOnboardStep()">ย้อนกลับ</button>
+            <button type="button" id="ob-btn-next" class="btn-primary" style="width:auto; padding:10px 18px;" onclick="nextOnboardStep()">ถัดไป</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. Help Cheat Sheet Modal -->
+  <div id="help-modal" class="modal-backdrop center" onclick="closeOnBackdrop(event, 'help-modal')">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div class="modal-title">? วิธีใช้งาน "นัดไหนดี"</div>
+        <button type="button" class="btn-close" onclick="closeModal('help-modal')">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="help-section buyer">
+          <h4>🛍️ ผู้ซื้อ (คนเดินตลาด)</h4>
+          <p>ใช้งานได้ฟรีทันทีไม่ต้องลงทะเบียน! สลับโหมด <strong>ฉันจะไปเดินซื้อ</strong> ค้นหาชื่อของกิน/ร้านค้า กดปุ่ม <strong>📍 ตลาดใกล้ฉัน</strong> เช็คอากาศ และแตะตลาดเพื่อดูร้านค้าและที่จอดรถ</p>
+        </div>
+        <div class="help-section seller">
+          <h4>🏪 ผู้ขาย (พ่อค้าแม่ค้า)</h4>
+          <p>สลับโหมด <strong>ฉันจะไปขายของ</strong> เข้าสู่ระบบจำลองเพื่อดูผังล็อค อ่านกติกาของตลาด อัปเดตอากาศหน้างาน และกด <strong>+ เพิ่มร้านค้าของคุณในตลาดนี้</strong></p>
+        </div>
+        <div class="help-section owner">
+          <h4>🗺️ เจ้าของตลาด</h4>
+          <p>เข้าสู่ระบบในโหมดผู้ขาย เปิดสวิตช์ <strong>โหมดเจ้าของตลาด</strong> เพื่อกดสลับสถานะล็อค <strong>ว่าง / เต็ม</strong> และอัปโหลดรูปผังตลาดจริงได้ทันที</p>
+        </div>
+        <button type="button" class="btn-secondary" onclick="replayOnboarding()">✨ ดูข้อความต้อนรับอีกครั้ง</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3. Market Detail Modal -->
+  <div id="market-detail-modal" class="modal-backdrop" onclick="closeOnBackdrop(event, 'market-detail-modal')">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <div style="min-width:0;">
+          <div class="modal-title" id="md-title">ชื่อตลาด</div>
+          <div style="font-size:12px; color:var(--text-muted);" id="md-zone-hours">โซน • เวลาเปิด</div>
+        </div>
+        <button type="button" class="btn-close" onclick="closeModal('market-detail-modal')">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="info-box">
+          <div class="badge-row" style="margin-top:0;" id="md-badges"></div>
+          <div id="md-area-summary" class="summary-box hybrid"></div>
+          <div id="md-weather-advisory" class="summary-box weather-safe"></div>
+          <div class="weather-report-bar">
+            <div class="weather-report-label">📣 อัปเดตอากาศหน้างานตรงนี้ (จากแม่ค้า/เจ้าของตลาด):</div>
+            <div class="weather-report-btns" id="md-weather-report-btns">
+              <button type="button" class="btn-weather-report" data-status="sunny" onclick="updateMarketWeather('sunny')">☀️ แดดดี</button>
+              <button type="button" class="btn-weather-report" data-status="cloudy" onclick="updateMarketWeather('cloudy')">⛅ ครึ้มๆ</button>
+              <button type="button" class="btn-weather-report" data-status="rainy" onclick="updateMarketWeather('rainy')">🌧️ ฝนตก</button>
+            </div>
+          </div>
+          <div id="md-parking-summary" class="summary-box parking-free"></div>
+          <div style="font-size:12px; color:var(--text-muted); margin-top:8px;" id="md-contact"></div>
+          <a id="md-maps-btn" href="#" target="_blank" rel="noopener noreferrer" class="btn-maps-full">🗺️ เปิดนำทาง Google Maps</a>
+        </div>
+
+        <!-- Interactive Stall Layout Map (SELLER MODE ONLY) -->
+        <div class="stall-section" id="md-stall-section" style="display:none;">
+          <div style="font-size:14px; font-weight:800; margin-bottom:6px;">📐 แผนผังตลาด / เลือกจองล็อค</div>
+          <div id="stall-map-status" class="map-status-banner unverified"></div>
+
+          <div class="owner-toggle-bar">
+            <div>
+              <div class="owner-toggle-label">🔑 โหมดเจ้าของตลาด</div>
+              <div class="owner-toggle-sub">สลับเพื่ออัปเดตล็อคว่าง/เต็ม หรืออัปโหลดรูปผัง</div>
+            </div>
+            <label class="switch">
+              <input type="checkbox" id="owner-mode-toggle" onchange="toggleOwnerMode()" />
+              <span class="slider"></span>
+            </label>
+          </div>
+
+          <div class="custom-map-upload" id="custom-map-upload">
+            <label class="form-label" style="font-size:12px;">อัปโหลดรูปผังตลาดจริง (ตัวอย่าง)</label>
+            <input type="file" accept="image/*" class="form-control" style="padding:6px; font-size:12px;" onchange="handleMapImageUpload(event)" />
+          </div>
+          <img id="custom-map-preview" class="custom-map-preview" alt="รูปผังตลาด" />
+
+          <div class="zone-header">
+            <span>โซน A (A1–A4)</span>
+            <span class="badge badge-indoor">🏢 ในร่ม</span>
+          </div>
+          <div class="stall-grid" id="stall-row-a"></div>
+
+          <div class="walkway">↔ ทางเดินกลางตลาด ↔</div>
+
+          <div class="zone-header">
+            <span>โซน B (B1–B4)</span>
+            <span class="badge badge-outdoor">☀️ กลางแจ้ง</span>
+          </div>
+          <div class="stall-grid" id="stall-row-b"></div>
+
+          <div class="stall-detail-box" id="stall-detail-box"></div>
+        </div>
+
+        <!-- Market Rules (SELLER MODE ONLY & ONLY WHEN rules.length > 0) -->
+        <div class="rules-section" id="md-rules-section" style="display:none;">
+          <div class="rules-title">📋 กติกาและข้อกำหนดของตลาด</div>
+          <ul class="rules-list" id="md-rules-list"></ul>
+        </div>
+
+        <!-- Vendor Directory -->
+        <div class="vendor-section">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <div style="font-size:14px; font-weight:800;">🏪 รายชื่อร้านค้าในตลาด</div>
+            <span style="font-size:12px; color:var(--text-muted);" id="md-vendor-count">0 ร้าน</span>
+          </div>
+          <div class="vendor-list" id="md-vendor-list"></div>
+          <button type="button" id="md-add-vendor-btn" class="btn-secondary" style="display:none;" onclick="openAddVendorModal()">+ เพิ่มร้านค้าของคุณในตลาดนี้</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4. Add Vendor Modal -->
+  <div id="add-vendor-modal" class="modal-backdrop center" onclick="closeOnBackdrop(event, 'add-vendor-modal')">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div class="modal-title">+ เพิ่มร้านค้าของคุณ</div>
+        <button type="button" class="btn-close" onclick="closeModal('add-vendor-modal')">✕</button>
+      </div>
+      <div class="modal-body">
+        <form onsubmit="submitNewVendor(event)">
+          <div class="form-group">
+            <label class="form-label">ชื่อร้าน *</label>
+            <input type="text" id="nv-name" class="form-control" placeholder="เช่น โรตีกรอบแม่วรรณ" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label">หมวดหมู่สินค้า</label>
+            <input type="text" id="nv-category" class="form-control" placeholder="เช่น ของหวาน, เครื่องดื่ม, เสื้อผ้า" />
+          </div>
+          <div class="form-group">
+            <label class="form-label">เมนูแนะนำ / ของขาย *</label>
+            <input type="text" id="nv-menu" class="form-control" placeholder="เช่น โรตีธรรมดา โรตีฝอยทอง ชาชัก" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label">ช่วงราคา (บาท)</label>
+            <input type="text" id="nv-price" class="form-control" placeholder="เช่น 25-50" />
+          </div>
+          <div class="form-group">
+            <label class="form-label">เลขล็อค / โซน *</label>
+            <input type="text" id="nv-stall" class="form-control" placeholder="เช่น โซน A ล็อค A3" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label">สถานะร้านวันนี้</label>
+            <select id="nv-status" class="form-control">
+              <option value="true">🟢 เปิดวันนี้</option>
+              <option value="false">🔴 หยุดวันนี้</option>
+            </select>
+          </div>
+          <button type="submit" class="btn-primary">💾 บันทึกร้านค้า</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- 5. Add Market Modal -->
+  <div id="add-market-modal" class="modal-backdrop center" onclick="closeOnBackdrop(event, 'add-market-modal')">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div class="modal-title">+ เพิ่มตลาดนัดใหม่</div>
+        <button type="button" class="btn-close" onclick="closeModal('add-market-modal')">✕</button>
+      </div>
+      <div class="modal-body">
+        <form onsubmit="submitNewMarket(event)">
+          <div class="form-group">
+            <label class="form-label">ชื่อตลาด *</label>
+            <input type="text" id="nm-name" class="form-control" placeholder="เช่น ตลาดนัดคลองหลวง" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label">โซน / อำเภอ *</label>
+            <input type="text" id="nm-district" class="form-control" placeholder="เช่น คลองหลวง • ถ.พหลโยธิน" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label">วัน-เวลาเปิด *</label>
+            <input type="text" id="nm-hours" class="form-control" placeholder="เช่น ทุกวัน 16:00 - 21:30 น." required />
+          </div>
+          <div class="form-group">
+            <label class="form-label">เบอร์โทร / ช่องทางติดต่อ</label>
+            <input type="text" id="nm-contact" class="form-control" placeholder="เช่น 081-234-5678 | LINE: @market" />
+          </div>
+          <div class="form-group">
+            <label class="form-label">ประเภทพื้นที่</label>
+            <input type="hidden" id="nm-area-type" value="indoor" />
+            <div class="selector-grid-3" id="area-selector">
+              <button type="button" class="select-btn active" data-area="indoor" onclick="selectAreaType('indoor')"><span>🏢</span><span>ในร่ม</span></button>
+              <button type="button" class="select-btn" data-area="outdoor" onclick="selectAreaType('outdoor')"><span>☀️</span><span>กลางแจ้ง</span></button>
+              <button type="button" class="select-btn" data-area="hybrid" onclick="selectAreaType('hybrid')"><span>🌤️</span><span>ทั้งสองอย่าง</span></button>
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">ช่วงเวลาตลาด</label>
+            <input type="hidden" id="nm-time-tag" value="night" />
+            <div class="selector-grid-2" id="time-selector">
+              <button type="button" class="select-btn active" data-time="night" onclick="selectTimeTag('night')"><span>🌙</span><span>ตลาดกลางคืน</span></button>
+              <button type="button" class="select-btn" data-time="day" onclick="selectTimeTag('day')"><span>☀️</span><span>เช้า / กลางวัน</span></button>
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">ข้อมูลที่จอดรถ</label>
+            <input type="hidden" id="nm-parking-type" value="free" />
+            <div class="selector-grid-3" id="parking-selector">
+              <button type="button" class="select-btn active" data-parking="free" onclick="selectParkingType('free')"><span>🅿️</span><span>จอดฟรี</span></button>
+              <button type="button" class="select-btn" data-parking="paid" onclick="selectParkingType('paid')"><span>💵</span><span>มีค่าจอด</span></button>
+              <button type="button" class="select-btn" data-parking="street" onclick="selectParkingType('street')"><span>🛣️</span><span>จอดข้างทาง</span></button>
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">รายละเอียด/ราคาค่าจอดรถ (ถ้ามี)</label>
+            <input type="text" id="nm-parking-note" class="form-control" placeholder="เช่น 20 บ./คัน รองรับ 100 คัน" />
+          </div>
+          <div class="form-group">
+            <label class="form-label">กติกาของตลาด (ไม่บังคับ — ใส่บรรทัดละ 1 ข้อ)</label>
+            <textarea id="nm-rules" class="form-control" rows="3" placeholder="เช่น ลงทะเบียนก่อน 15:00 น.&#10;ห้ามวางของล้ำทางเดิน"></textarea>
+          </div>
+          <button type="submit" class="btn-primary">💾 บันทึกตลาดใหม่</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- 6. Mock Login Modal (Seller / Owner) -->
+  <div id="login-modal" class="modal-backdrop center" onclick="closeOnBackdrop(event, 'login-modal')">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div class="modal-title">🔐 เข้าสู่ระบบผู้ขาย / เจ้าของตลาด</div>
+        <button type="button" class="btn-close" onclick="closeModal('login-modal')">✕</button>
+      </div>
+      <div class="modal-body">
+        <p style="font-size:12.5px; color:var(--text-muted); margin-bottom:12px;">
+          🛍️ <strong>คนเดินตลาด (ผู้ซื้อ)</strong> ใช้งานได้ฟรีทันทีไม่ต้องลงทะเบียนครับ
+        </p>
+        <button type="button" class="btn-line-login" onclick="mockLoginLine()">💚 เข้าสู่ระบบด้วย LINE (จำลอง)</button>
+        <div class="auth-divider">หรือ</div>
+        <form onsubmit="mockLoginPhone(event)">
+          <div class="form-group">
+            <label class="form-label">📱 เข้าสู่ระบบด้วยเบอร์โทร / OTP (จำลอง)</label>
+            <input type="tel" id="login-phone-input" class="form-control" placeholder="เช่น 081-234-5678" />
+          </div>
+          <button type="submit" class="btn-primary">เข้าสู่ระบบด้วยเบอร์โทร (จำลอง)</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="toast"></div>
+
+  <script>
+    // =========================================
+    // 100% Offline App State & Data
+    // Zero fetch(), Zero XMLHttpRequest()
+    // =========================================
+    var currentMode = 'buyer';
+    var activeTags = new Set();
+    var activeMarketId = null;
+    var ownerMode = false;
+    var onboardStep = 0;
+    var sellerUser = null;
+    var regionalWeatherIndex = 0;
+    var nearMeActive = false;
+    var activeLocKey = 'future';
+    var userLocation = null; // { name, lat, lng }
+
+    var locationPresets = {
+      future: { name: 'ฟิวเจอร์พาร์ค รังสิต', lat: 13.9889, lng: 100.6177 },
+      klong3: { name: 'คลองสาม', lat: 14.0185, lng: 100.6625 },
+      lamlukka6: { name: 'ลำลูกกา คลอง 6', lat: 13.9380, lng: 100.7495 },
+      tu: { name: 'ม.ธรรมศาสตร์ รังสิต', lat: 14.0725, lng: 100.6015 }
+    };
+
+    var regionalWeatherScenarios = [
+      { icon: '☀️', temp: '32°C', label: 'ท้องฟ้าแจ่มใส', rainChance: '10%' },
+      { icon: '⛅', temp: '30°C', label: 'มีเมฆบางส่วน', rainChance: '35%' },
+      { icon: '🌧️', temp: '27°C', label: 'มีโอกาสฝนตก', rainChance: '75%' }
+    ];
+
+    var onboardSteps = [
+      {
+        badge: 'ขั้นตอนที่ 1 / 3 • ผู้ซื้อ',
+        emoji: '🛍️',
+        title: 'สำหรับคนเดินซื้อ',
+        desc: 'เลือกโหมด ฉันจะไปเดินซื้อ เพื่อค้นหาของกิน กดดูตลาดใกล้ฉัน เช็คอากาศ ป้ายในร่ม/กลางแจ้ง และที่จอดรถได้ทันทีโดยไม่ต้องลงทะเบียน'
+      },
+      {
+        badge: 'ขั้นตอนที่ 2 / 3 • ผู้ขาย',
+        emoji: '🏪',
+        title: 'สำหรับพ่อค้าแม่ค้า',
+        desc: 'เลือกโหมด ฉันจะไปขายของ เพื่อดูแผนผังล็อค อ่านกติกาของแต่ละตลาด อัปเดตอากาศหน้างาน และลงร้านโปรโมตฟรี'
+      },
+      {
+        badge: 'ขั้นตอนที่ 3 / 3 • เจ้าของตลาด',
+        emoji: '🗺️',
+        title: 'จัดการล็อคว่างได้ง่ายๆ',
+        desc: 'เข้าสู่ระบบฝั่งผู้ขาย แล้วเปิดสวิตช์ โหมดเจ้าของตลาด เพื่ออัปเดตสถานะล็อคว่าง/เต็ม หรืออัปโหลดรูปผังตลาดจริง'
+      }
+    ];
+
+    var weatherMeta = {
+      sunny: { icon: '☀️', label: 'แดดดี', badgeClass: 'badge-weather-sunny' },
+      cloudy: { icon: '⛅', label: 'ครึ้มๆ', badgeClass: 'badge-weather-cloudy' },
+      rainy: { icon: '🌧️', label: 'ฝนตก', badgeClass: 'badge-weather-rainy' }
+    };
+
+    function createDefaultBooths(priceA, priceB) {
+      return [
+        { id: 'A1', zone: 'A', size: '2x2 ม.', price: priceA, landmark: 'ใกล้ทางเข้าหลัก', status: 'available' },
+        { id: 'A2', zone: 'A', size: '2x2 ม.', price: priceA, landmark: 'โซนของกินกลาง', status: 'booked' },
+        { id: 'A3', zone: 'A', size: '2x2 ม.', price: priceA, landmark: 'ใกล้จุดพักนั่งกิน', status: 'available' },
+        { id: 'A4', zone: 'A', size: '2x3 ม.', price: priceA + 50, landmark: 'ล็อคหัวมุม', status: 'booked' },
+        { id: 'B1', zone: 'B', size: '2x2 ม.', price: priceB, landmark: 'ใกล้ลานจอดรถ', status: 'available' },
+        { id: 'B2', zone: 'B', size: '2x2 ม.', price: priceB, landmark: 'กลางซอยเสื้อผ้า', status: 'available' },
+        { id: 'B3', zone: 'B', size: '2x2 ม.', price: priceB, landmark: 'ใกล้ห้องน้ำ', status: 'booked' },
+        { id: 'B4', zone: 'B', size: '2x2 ม.', price: priceB, landmark: 'ท้ายซอย', status: 'available' }
+      ];
+    }
+
+    var markets = [
+      {
+        id: 'm1',
+        name: 'ตลาดรังสิตมาร์เก็ต',
+        district: 'ธัญบุรี • ใกล้ฟิวเจอร์พาร์ค',
+        hours: 'ทุกวัน 16:00 - 22:30 น.',
+        lat: 13.9889,
+        lng: 100.6177,
+        openToday: true,
+        areaType: 'hybrid',
+        areaNote: 'มีทั้งโซนอาคารมีหลังคาและลานกลางแจ้ง',
+        timeTag: 'night',
+        parkingType: 'paid',
+        parkingNote: 'มีค่าจอด 20 บ./คัน รองรับ 120 คัน',
+        weather: { status: 'cloudy', updatedAt: '16:50 น.' },
+        emoji: '🏢',
+        contact: '089-555-4321 | LINE: @rangsitmarket',
+        phone: '089-555-4321',
+        lineId: '@rangsitmarket',
+        mapX: 138,
+        mapY: 146,
+        mapUpdated: false,
+        mapUpdatedAt: null,
+        customMapUrl: '',
+        rules: [
+          'ลงทะเบียนล็อคก่อน 15:00 น.',
+          'ห้ามวางของล้ำทางเดินกลางตลาด',
+          'เก็บขยะใส่ถุงดำก่อนกลับทุกครั้ง'
+        ],
+        booths: createDefaultBooths(200, 160),
+        vendors: [
+          { name: 'โตเกียวกรอบไส้ทะลัก', category: 'ของหวาน', menu: 'โตเกียวคาว-หวาน สังขยา', price: '25-50', stall: 'โซน A ล็อค A1', open: true },
+          { name: 'ยำแซ่บปากซอย', category: 'อาหารรสจัด', menu: 'ยำหมูยอ ยำกุ้งสด ปลาร้านัว', price: '50-90', stall: 'โซน A ล็อค A4', open: true }
+        ]
+      },
+      {
+        id: 'm2',
+        name: 'ตลาดนัดคลองสาม',
+        district: 'คลองหลวง • ถ.เลียบคลองสาม',
+        hours: 'ทุกวัน 15:30 - 21:30 น.',
+        lat: 14.0185,
+        lng: 100.6625,
+        openToday: true,
+        areaType: 'outdoor',
+        areaNote: 'ลานเปิดโล่ง โปร่งสบายช่วงเย็น แนะนำเตรียมร่ม/ผ้าใบกันฝน',
+        timeTag: 'night',
+        parkingType: 'free',
+        parkingNote: 'ลานจอดรถฟรี 100 คัน เข้า-ออกสะดวก',
+        weather: { status: 'rainy', updatedAt: '16:55 น.' },
+        emoji: '🍢',
+        contact: '081-234-5678 | LINE: @klong3market',
+        phone: '081-234-5678',
+        lineId: '@klong3market',
+        mapX: 266,
+        mapY: 88,
+        mapUpdated: false,
+        mapUpdatedAt: null,
+        customMapUrl: '',
+        rules: [],
+        booths: createDefaultBooths(150, 120),
+        vendors: [
+          { name: 'ลูกชิ้นปิ้งน้ำจิ้มแซ่บคลองสาม', category: 'ของทานเล่น', menu: 'ลูกชิ้นหมู-เนื้อ น้ำจิ้มมะขาม', price: '20-50', stall: 'โซน A ล็อค A2', open: true },
+          { name: 'ชาไทยโบราณแม่มณี', category: 'เครื่องดื่ม', menu: 'ชาไทย ชาเขียว โกโก้เข้มข้น', price: '30-45', stall: 'โซน B ล็อค B2', open: true }
+        ]
+      },
+      {
+        id: 'm3',
+        name: 'ตลาดเช้าคลองหลวง',
+        district: 'คลองหลวง • ใกล้ ม.ธรรมศาสตร์ รังสิต',
+        hours: 'ทุกวัน 05:00 - 12:00 น.',
+        lat: 14.0650,
+        lng: 100.6180,
+        openToday: true,
+        areaType: 'indoor',
+        areaNote: 'อาคารในร่มมีหลังคาสูงทั้งหมด ฝนตกเดินได้ปกติ',
+        timeTag: 'day',
+        parkingType: 'free',
+        parkingNote: 'ลานจอดรถฟรีบริเวณด้านหน้าตลาด',
+        weather: { status: 'sunny', updatedAt: '16:30 น.' },
+        emoji: '🥬',
+        contact: '082-333-4455 | LINE: @klongluangmarket',
+        phone: '082-333-4455',
+        lineId: '@klongluangmarket',
+        mapX: 204,
+        mapY: 54,
+        mapUpdated: false,
+        mapUpdatedAt: null,
+        customMapUrl: '',
+        rules: [
+          'เปิดตั้งร้านได้ตั้งแต่ 04:30 น.',
+          'ค่าเช่ารายวันเก็บเวลา 08:00 น.'
+        ],
+        booths: createDefaultBooths(120, 100),
+        vendors: [
+          { name: 'โจ๊กหมูสับสูตรเยาวราช', category: 'อาหารเช้า', menu: 'โจ๊กหมูสับ ไข่ลวก ปาท่องโก๋', price: '35-55', stall: 'โซน A ล็อค A1', open: true }
+        ]
+      },
+      {
+        id: 'm4',
+        name: 'ตลาดไทไนท์มาร์เก็ต',
+        district: 'คลองหลวง • ถ.พหลโยธิน กม.42',
+        hours: 'ทุกวัน 17:00 - 23:00 น.',
+        lat: 14.0840,
+        lng: 100.6250,
+        openToday: false,
+        areaType: 'hybrid',
+        areaNote: 'มีทั้งโซนมีหลังคาและโซนลานกว้างกลางแจ้ง',
+        timeTag: 'night',
+        parkingType: 'paid',
+        parkingNote: 'มีค่าจอด 40 บ./คัน รองรับรถได้จำนวนมาก',
+        weather: { status: 'sunny', updatedAt: '16:20 น.' },
+        emoji: '🌃',
+        contact: '02-264-6264 | LINE: @talaadthai',
+        phone: '02-264-6264',
+        lineId: '@talaadthai',
+        mapX: 88,
+        mapY: 66,
+        mapUpdated: false,
+        mapUpdatedAt: null,
+        customMapUrl: '',
+        rules: [],
+        booths: createDefaultBooths(220, 180),
+        vendors: [
+          { name: 'บะหมี่เกี๊ยวหมูแดงโบราณ', category: 'อาหารจานเดียว', menu: 'บะหมี่เกี๊ยว หมูแดง หมูกรอบ', price: '45-70', stall: 'โซน A ล็อค A3', open: false }
+        ]
+      },
+      {
+        id: 'm5',
+        name: 'ตลาดบ้านฟ้า เลอ มาร์เช่',
+        district: 'ลำลูกกา คลอง 6 • ถ.ลำลูกกา ต.บึงคำพร้อย',
+        hours: 'ทุกวัน 05:00 - 00:00 น.',
+        lat: 13.9380,
+        lng: 100.7495,
+        openToday: true,
+        areaType: 'hybrid',
+        areaNote: 'พื้นที่กว่า 50 ไร่ มีทั้งโซนในร่ม ศูนย์อาหาร โดมเทคโฮม และลานกิจกรรมกลางแจ้ง',
+        timeTag: 'night',
+        parkingType: 'free',
+        parkingNote: 'ลานจอดรถฟรี 1,000+ คัน',
+        weather: { status: 'sunny', updatedAt: '17:00 น.' },
+        emoji: '🛍️',
+        contact: '086-305-6690, 081-359-7836 | LINE: @bfmarche',
+        phone: '086-305-6690',
+        lineId: '@bfmarche',
+        mapX: 334,
+        mapY: 142,
+        mapUpdated: false,
+        mapUpdatedAt: null,
+        customMapUrl: '',
+        rules: [
+          'แบ่ง 2 เฟส รวม 6 โซน (ห้องเช่า, ศูนย์อาหาร, โดมเทคโฮม, ถนนคนเดิน, Night Market)',
+          'ค่าเช่าเริ่มต้นประมาณ 6,000 บ./เดือน (ขนาดเริ่ม 2x3 ม.) — แนะนำโทรเช็คเรทปัจจุบัน',
+          'เงินประกันพื้นที่ 3 เดือน / ประกันน้ำ-ไฟ 5,000 บ.',
+          'ค่าน้ำ 33 บ./ยูนิต • ค่าไฟ 7 บ./หน่วย',
+          'ติดต่อสำนักงานตลาด ทุกวัน 08:00-19:00 น.'
+        ],
+        booths: createDefaultBooths(250, 200),
+        vendors: [
+          { name: 'ศูนย์อาหารบ้านฟ้า เลอ มาร์เช่', category: 'อาหารตามสั่ง', menu: 'อาหารตามสั่ง ก๋วยเตี๋ยว ขนมหวาน', price: '40-80', stall: 'โซน A ล็อค A1', open: true }
+        ]
+      }
+    ];
+
+    // =========================================
+    // Helper Functions
+    // =========================================
+    var toastTimer = null;
+    function showToast(msg) {
+      var el = document.getElementById('toast');
+      if (!el) return;
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(function () {
+        el.classList.remove('show');
+      }, 2600);
+    }
+
+    function getCurrentTimeLabel() {
+      var now = new Date();
+      var hh = String(now.getHours()).padStart(2, '0');
+      var mm = String(now.getMinutes()).padStart(2, '0');
+      return hh + ':' + mm + ' น.';
+    }
+
+    // Haversine Distance (km)
+    function getDistanceKm(lat1, lng1, lat2, lng2) {
+      var R = 6371;
+      var toRad = function (deg) { return (deg * Math.PI) / 180; };
+      var dLat = toRad(lat2 - lat1);
+      var dLng = toRad(lng2 - lng1);
+      var a =
+        Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+        Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) *
+        Math.sin(dLng / 2) * Math.sin(dLng / 2);
+      return R * (2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a)));
+    }
+
+    function formatDistance(km) {
+      return 'ห่าง ' + km.toFixed(1) + ' กม.';
+    }
+
+    function getGoogleMapsUrl(m) {
+      return 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(m.lat + ',' + m.lng);
+    }
+
+    // =========================================
+    // Mode Switcher & Seller Mock Login
+    // =========================================
+    function setMode(mode) {
+      currentMode = mode;
+      document.getElementById('btn-mode-buyer').classList.toggle('active', mode === 'buyer');
+      document.getElementById('btn-mode-seller').classList.toggle('active', mode === 'seller');
+      document.getElementById('fab-add-market').classList.toggle('show', mode === 'seller');
+      document.getElementById('seller-auth-bar').classList.toggle('show', mode === 'seller');
+
+      var heading = document.getElementById('list-heading');
+      heading.textContent = mode === 'seller'
+        ? '🏪 เลือกตลาดเพื่อดูผังและจองล็อค'
+        : '📍 ตลาดนัดแนะนำใกล้คุณ';
+
+      if (mode === 'buyer') {
+        ownerMode = false;
+        var toggle = document.getElementById('owner-mode-toggle');
+        if (toggle) toggle.checked = false;
+      }
+
+      updateSellerAuthUI();
+      renderMarkets();
+    }
+
+    function loadSellerUser() {
+      try {
+        var raw = localStorage.getItem('nadnaidee_seller_user');
+        sellerUser = raw ? JSON.parse(raw) : null;
+      } catch (e) {
+        sellerUser = null;
+      }
+    }
+
+    function saveSellerUser(user) {
+      sellerUser = user;
+      try {
+        if (user) {
+          localStorage.setItem('nadnaidee_seller_user', JSON.stringify(user));
+        } else {
+          localStorage.removeItem('nadnaidee_seller_user');
+        }
+      } catch (e) {}
+      updateSellerAuthUI();
+    }
+
+    function updateSellerAuthUI() {
+      var statusEl = document.getElementById('seller-auth-status');
+      var actionBtn = document.getElementById('seller-auth-action');
+      if (!statusEl || !actionBtn) return;
+      if (sellerUser) {
+        statusEl.innerHTML = '✅ <strong>' + sellerUser.name + '</strong> (' + sellerUser.provider + ')';
+        actionBtn.textContent = 'ออกจากระบบ';
+        actionBtn.className = 'btn-auth-logout';
+        actionBtn.onclick = mockLogout;
+      } else {
+        statusEl.textContent = 'สำหรับแม่ค้า / เจ้าของตลาด';
+        actionBtn.textContent = 'เข้าสู่ระบบ';
+        actionBtn.className = 'btn-auth-login';
+        actionBtn.onclick = openLoginModal;
+      }
+    }
+
+    function openLoginModal() {
+      document.getElementById('login-modal').classList.add('open');
+    }
+
+    function mockLoginLine() {
+      saveSellerUser({ name: 'ร้านพี่สมชาย (LINE)', provider: 'LINE' });
+      closeModal('login-modal');
+      showToast('เข้าสู่ระบบด้วย LINE เรียบร้อยแล้ว');
+    }
+
+    function mockLoginPhone(e) {
+      e.preventDefault();
+      var phone = document.getElementById('login-phone-input').value.trim() || '081-234-5678';
+      saveSellerUser({ name: phone, provider: 'OTP' });
+      e.target.reset();
+      closeModal('login-modal');
+      showToast('เข้าสู่ระบบด้วยเบอร์โทรเรียบร้อยแล้ว');
+    }
+
+    function mockLogout() {
+      saveSellerUser(null);
+      ownerMode = false;
+      var toggle = document.getElementById('owner-mode-toggle');
+      if (toggle) toggle.checked = false;
+      var upload = document.getElementById('custom-map-upload');
+      if (upload) upload.classList.remove('show');
+      showToast('ออกจากระบบผู้ขายแล้ว');
+    }
+
+    function requireSellerLogin() {
+      if (sellerUser) return true;
+      showToast('กรุณาเข้าสู่ระบบผู้ขาย / เจ้าของตลาดก่อนครับ');
+      openLoginModal();
+      return false;
+    }
+
+    // =========================================
+    // Offline Weather Bar
+    // =========================================
+    function renderRegionalWeather() {
+      var w = regionalWeatherScenarios[regionalWeatherIndex];
+      document.getElementById('wb-icon').textContent = w.icon;
+      document.getElementById('wb-temp').textContent = w.temp + ' • ปทุมธานี / รังสิต';
+      document.getElementById('wb-desc').textContent = w.label;
+      document.getElementById('wb-sub').textContent = 'โอกาสฝนตก ' + w.rainChance + ' (ข้อมูลจำลองออฟไลน์)';
+    }
+
+    function cycleRegionalWeather() {
+      regionalWeatherIndex = (regionalWeatherIndex + 1) % regionalWeatherScenarios.length;
+      renderRegionalWeather();
+      var w = regionalWeatherScenarios[regionalWeatherIndex];
+      showToast('สลับสภาพอากาศเป็น ' + w.icon + ' ' + w.label);
+    }
+
+    // =========================================
+    // Search & Clear
+    // =========================================
+    function handleSearchInput() {
+      var val = document.getElementById('search-input').value;
+      document.getElementById('search-clear-btn').classList.toggle('show', val.length > 0);
+      renderMarkets();
+    }
+
+    function clearSearch() {
+      document.getElementById('search-input').value = '';
+      document.getElementById('search-clear-btn').classList.remove('show');
+      renderMarkets();
+    }
+
+    // =========================================
+    // Near Me Mode (Geolocation + Fallback)
+    // =========================================
+    function toggleNearMeMode() {
+      if (nearMeActive) {
+        disableNearMeMode();
+      } else {
+        nearMeActive = true;
+        selectLocationPreset('future');
+      }
+    }
+
+    function disableNearMeMode() {
+      nearMeActive = false;
+      userLocation = null;
+      document.getElementById('btn-nearby-toggle').classList.remove('active');
+      document.getElementById('location-picker-wrap').classList.remove('show');
+      renderMarkets();
+      showToast('ปิดโหมดตลาดใกล้ฉันแล้ว');
+    }
+
+    function updateLocationChips() {
+      document.querySelectorAll('#location-picker-scroll .loc-chip').forEach(function (btn) {
+        btn.classList.toggle('active', btn.dataset.loc === activeLocKey);
+      });
+      if (userLocation) {
+        document.getElementById('location-picker-title').textContent = '📍 เรียงจาก: ' + userLocation.name;
+      }
+    }
+
+    function selectLocationPreset(key) {
+      var preset = locationPresets[key] || locationPresets.future;
+      nearMeActive = true;
+      activeLocKey = key;
+      userLocation = { name: preset.name, lat: preset.lat, lng: preset.lng };
+      document.getElementById('btn-nearby-toggle').classList.add('active');
+      document.getElementById('location-picker-wrap').classList.add('show');
+      updateLocationChips();
+      renderMarkets();
+      showToast('📍 เรียงตลาดใกล้ "' + preset.name + '" แล้ว');
+    }
+
+    function useRealGpsLocation() {
+      nearMeActive = true;
+      document.getElementById('btn-nearby-toggle').classList.add('active');
+      document.getElementById('location-picker-wrap').classList.add('show');
+      try {
+        if (!navigator.geolocation) {
+          selectLocationPreset('future');
+          showToast('อุปกรณ์ไม่รองรับ GPS — ใช้ฟิวเจอร์พาร์ค รังสิต แทน');
+          return;
+        }
+        showToast('กำลังตรวจสอบพิกัด GPS...');
+        navigator.geolocation.getCurrentPosition(
+          function (pos) {
+            activeLocKey = 'gps';
+            userLocation = {
+              name: 'พิกัด GPS ของคุณ',
+              lat: pos.coords.latitude,
+              lng: pos.coords.longitude
+            };
+            updateLocationChips();
+            renderMarkets();
+            showToast('📡 ใช้พิกัด GPS จริงของคุณแล้ว');
+          },
+          function () {
+            selectLocationPreset('future');
+            showToast('ไม่สามารถดึง GPS ได้ — ใช้ฟิวเจอร์พาร์ค รังสิต แทน');
+          },
+          { enableHighAccuracy: false, timeout: 3500, maximumAge: 60000 }
+        );
+      } catch (err) {
+        selectLocationPreset('future');
+        showToast('ไม่สามารถดึง GPS ได้ — ใช้ฟิวเจอร์พาร์ค รังสิต แทน');
+      }
+    }
+
+    // =========================================
+    // Multi-Select Filter Chips
+    // =========================================
+    function toggleFilter(tag) {
+      if (activeTags.has(tag)) {
+        activeTags.delete(tag);
+      } else {
+        activeTags.add(tag);
+      }
+      updateFilterUI();
+      renderMarkets();
+    }
+
+    function resetFilters() {
+      activeTags.clear();
+      clearSearch();
+      updateFilterUI();
+      renderMarkets();
+    }
+
+    function updateFilterUI() {
+      document.querySelectorAll('#filter-chips .chip').forEach(function (chip) {
+        chip.classList.toggle('active', activeTags.has(chip.dataset.tag));
+      });
+      var count = activeTags.size;
+      document.getElementById('filter-status-text').textContent =
+        count === 0 ? 'กดเลือกกรองได้หลายแท็กพร้อมกัน' : 'กำลังกรอง ' + count + ' เงื่อนไขพร้อมกัน';
+      document.getElementById('btn-clear-filters').classList.toggle('show', count > 0);
+    }
+
+    function matchesFilters(m) {
+      var tagsArray = Array.from(activeTags);
+      for (var i = 0; i < tagsArray.length; i++) {
+        var tag = tagsArray[i];
+        if (tag === 'indoor' && m.areaType !== 'indoor' && m.areaType !== 'hybrid') return false;
+        if (tag === 'outdoor' && m.areaType !== 'outdoor' && m.areaType !== 'hybrid') return false;
+        if (tag === 'night' && m.timeTag !== 'night') return false;
+        if (tag === 'day' && m.timeTag !== 'day') return false;
+        if (tag === 'free' && m.parkingType !== 'free') return false;
+        if (tag === 'has_parking' && m.parkingType !== 'free' && m.parkingType !== 'paid') return false;
+      }
+      return true;
+    }
+
+    // =========================================
+    // Badges
+    // =========================================
+    function getWeatherBadge(m) {
+      var w = m.weather || { status: 'sunny' };
+      var meta = weatherMeta[w.status] || weatherMeta.sunny;
+      return '<span class="badge ' + meta.badgeClass + '">' + meta.icon + ' ' + meta.label + '</span>';
+    }
+
+    function getAreaBadge(areaType) {
+      if (areaType === 'indoor') return '<span class="badge badge-indoor">🏢 ในร่ม</span>';
+      if (areaType === 'outdoor') return '<span class="badge badge-outdoor">☀️ กลางแจ้ง</span>';
+      return '<span class="badge badge-hybrid">🌤️ ในร่ม + กลางแจ้ง</span>';
+    }
+
+    function getTimeBadge(timeTag) {
+      return timeTag === 'night'
+        ? '<span class="badge badge-night">🌙 ตลาดกลางคืน</span>'
+        : '<span class="badge badge-day">☀️ ตลาดเช้า/กลางวัน</span>';
+    }
+
+    function getParkingBadge(m) {
+      if (m.parkingType === 'free') return '<span class="badge badge-parking-free">🅿️ ลานจอดรถฟรี</span>';
+      if (m.parkingType === 'paid') return '<span class="badge badge-parking-paid">🅿️ มีค่าจอดรถ</span>';
+      return '<span class="badge badge-parking-street">🅿️ จอดข้างทาง</span>';
+    }
+
+    // =========================================
+    // Inline SVG Map Pins
+    // =========================================
+    function renderMapPins() {
+      var layer = document.getElementById('map-pins-layer');
+      layer.innerHTML = markets.map(function (m) {
+        var pinColor = m.openToday ? '#2E7D32' : '#C62828';
+        var shortName = m.name.length > 13 ? m.name.slice(0, 13) + '…' : m.name;
+        return (
+          '<g class="map-pin-group" onclick="openMarketDetail(\'' + m.id + '\')">' +
+            '<circle cx="' + m.mapX + '" cy="' + m.mapY + '" r="11" fill="' + pinColor + '" stroke="#FFFFFF" stroke-width="2.5" />' +
+            '<text x="' + m.mapX + '" y="' + (m.mapY + 4) + '" text-anchor="middle" font-size="10">' + m.emoji + '</text>' +
+            '<rect x="' + (m.mapX - 44) + '" y="' + (m.mapY + 13) + '" width="88" height="16" rx="4" fill="rgba(62,39,35,0.88)" />' +
+            '<text x="' + m.mapX + '" y="' + (m.mapY + 24) + '" text-anchor="middle" font-size="8" fill="#FFFFFF" font-weight="600">' + shortName + '</text>' +
+          '</g>'
+        );
+      }).join('');
+    }
+
+    // =========================================
+    // Render Market Cards
+    // =========================================
+    function vendorMatchesQuery(v, q) {
+      if (!q) return false;
+      return (
+        v.name.toLowerCase().indexOf(q) !== -1 ||
+        v.menu.toLowerCase().indexOf(q) !== -1 ||
+        (v.category && v.category.toLowerCase().indexOf(q) !== -1)
+      );
+    }
+
+    function renderMarkets() {
+      var q = document.getElementById('search-input').value.trim().toLowerCase();
+      var filtered = markets.filter(function (m) {
+        var matchMarket =
+          !q ||
+          m.name.toLowerCase().indexOf(q) !== -1 ||
+          m.district.toLowerCase().indexOf(q) !== -1 ||
+          m.areaNote.toLowerCase().indexOf(q) !== -1 ||
+          m.parkingNote.toLowerCase().indexOf(q) !== -1;
+        var matchVendor = q && m.vendors.some(function (v) {
+          return vendorMatchesQuery(v, q);
+        });
+        return (matchMarket || matchVendor) && matchesFilters(m);
+      });
+
+      var distanceMap = {};
+      if (nearMeActive && userLocation) {
+        filtered.forEach(function (m) {
+          if (typeof m.lat === 'number' && typeof m.lng === 'number') {
+            distanceMap[m.id] = getDistanceKm(userLocation.lat, userLocation.lng, m.lat, m.lng);
+          }
+        });
+        filtered = filtered.slice().sort(function (a, b) {
+          var da = distanceMap[a.id] !== undefined ? distanceMap[a.id] : 9999;
+          var db = distanceMap[b.id] !== undefined ? distanceMap[b.id] : 9999;
+          return da - db;
+        });
+      }
+
+      document.getElementById('market-count').textContent = filtered.length + ' ตลาด';
+      var listEl = document.getElementById('market-list');
+
+      if (filtered.length === 0) {
+        listEl.innerHTML =
+          '<div class="empty-state">ไม่พบตลาดหรือสินค้าที่ตรงกับเงื่อนไขครับ<br/>' +
+          '<button type="button" class="btn-secondary" style="width:auto; margin-top:10px;" onclick="resetFilters()">ล้างตัวกรอง</button></div>';
+        return;
+      }
+
+      listEl.innerHTML = filtered.map(function (m) {
+        var freeBooths = m.booths.filter(function (b) { return b.status === 'available'; }).length;
+        var statusBadge = m.openToday
+          ? '<span class="badge badge-open">● เปิดวันนี้</span>'
+          : '<span class="badge badge-closed">○ ปิดวันนี้</span>';
+        var distBadge = nearMeActive && distanceMap[m.id] !== undefined
+          ? '<span class="badge badge-distance">📍 ' + formatDistance(distanceMap[m.id]) + '</span>'
+          : '';
+        var cta = currentMode === 'seller'
+          ? 'ล็อคว่าง ' + freeBooths + ' • ดูผัง/กติกา →'
+          : 'ร้านแนะนำ ' + m.vendors.length + ' • ดูรายละเอียด →';
+        var mapsUrl = getGoogleMapsUrl(m);
+
+        var matchPillHtml = '';
+        if (q) {
+          var matchedVendors = m.vendors.filter(function (v) {
+            return vendorMatchesQuery(v, q);
+          });
+          if (matchedVendors.length > 0) {
+            var first = matchedVendors[0];
+            var extra = matchedVendors.length > 1 ? ' และอีก ' + (matchedVendors.length - 1) + ' ร้าน' : '';
+            var shortMenu = first.menu.length > 26 ? first.menu.slice(0, 26) + '…' : first.menu;
+            matchPillHtml = '<div class="match-pill">🔍 พบร้าน: ' + first.name + ' (' + shortMenu + ')' + extra + '</div>';
+          }
+        }
+
+        return (
+          '<article class="market-card" onclick="openMarketDetail(\'' + m.id + '\')">' +
+            '<div class="card-top">' +
+              '<div style="flex:1; min-width:0;">' +
+                '<div class="card-title">' + m.name + '</div>' +
+                '<div class="card-meta">📍 ' + m.district + '</div>' +
+                '<div class="card-meta">🕒 ' + m.hours + '</div>' +
+              '</div>' +
+              '<div class="card-thumb">' + m.emoji + '</div>' +
+            '</div>' +
+            '<div class="badge-row">' +
+              statusBadge +
+              distBadge +
+              getWeatherBadge(m) +
+              getAreaBadge(m.areaType) +
+              getTimeBadge(m.timeTag) +
+              getParkingBadge(m) +
+            '</div>' +
+            matchPillHtml +
+            '<div class="card-footer">' +
+              '<span style="min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">' + m.parkingNote + '</span>' +
+              '<div class="card-footer-actions">' +
+                '<a href="' + mapsUrl + '" target="_blank" rel="noopener noreferrer" class="btn-nav-pill" onclick="event.stopPropagation()">🗺️ นำทาง</a>' +
+                '<span class="card-cta">' + cta + '</span>' +
+              '</div>' +
+            '</div>' +
+          '</article>'
+        );
+      }).join('');
+    }
+
+    // =========================================
+    // Per-Market Weather Advisory
+    // =========================================
+    function updateWeatherAdvisory(m) {
+      var box = document.getElementById('md-weather-advisory');
+      var w = m.weather || { status: 'sunny', updatedAt: '16:30 น.' };
+      var meta = weatherMeta[w.status] || weatherMeta.sunny;
+
+      var cls = 'weather-safe';
+      var advice = '';
+
+      if (m.areaType === 'indoor') {
+        cls = 'weather-safe';
+        advice = w.status === 'rainy'
+          ? 'ตลาดมีหลังคาทั้งหมด แม้ฝนตกก็เดินและขายของได้ปกติ'
+          : 'เดินสบายในร่ม มีหลังคาคลุมตลอดงาน';
+      } else if (m.areaType === 'outdoor') {
+        if (w.status === 'rainy') {
+          cls = 'weather-alert';
+          advice = 'ระวัง! ตลาดกลางแจ้งและมีรายงานฝนตก แนะนำพกร่มหรือเตรียมผ้าใบกันฝน';
+        } else if (w.status === 'cloudy') {
+          cls = 'weather-warn';
+          advice = 'ตลาดกลางแจ้ง ฟ้าครึ้ม แนะนำพกร่มพับติดตัวเผื่อไว้';
+        } else {
+          cls = 'weather-safe';
+          advice = 'แดดดี ลานโล่งเหมาะกับการเดินและตั้งร้านมาก';
+        }
+      } else {
+        if (w.status === 'rainy') {
+          cls = 'weather-warn';
+          advice = 'มีรายงานฝนตก สามารถหลบฝนเดินโซนในร่มที่มีหลังคาได้สะดวก';
+        } else if (w.status === 'cloudy') {
+          cls = 'weather-warn';
+          advice = 'ฟ้าครึ้ม มีทั้งโซนในร่มและกลางแจ้งให้เลือกตามสะดวก';
+        } else {
+          cls = 'weather-safe';
+          advice = 'แดดดี เดินได้ทั้งโซนมีหลังคาและลานโล่ง';
+        }
+      }
+
+      box.className = 'summary-box ' + cls;
+      box.innerHTML = '<strong>' + meta.icon + ' อากาศที่ตลาดนี้: ' + meta.label + '</strong> (อัปเดตหน้างานล่าสุด: ' + w.updatedAt + ')<br/>' + advice;
+
+      document.querySelectorAll('#md-weather-report-btns .btn-weather-report').forEach(function (btn) {
+        btn.classList.toggle('active', btn.dataset.status === w.status);
+      });
+    }
+
+    function updateMarketWeather(status) {
+      var m = markets.find(function (x) { return x.id === activeMarketId; });
+      if (!m) return;
+      m.weather = { status: status, updatedAt: getCurrentTimeLabel() };
+      updateWeatherAdvisory(m);
+      renderMarkets();
+      var meta = weatherMeta[status] || weatherMeta.sunny;
+      showToast('อัปเดตอากาศ "' + m.name + '" เป็น ' + meta.icon + ' ' + meta.label + ' แล้ว');
+    }
+
+    // =========================================
+    // Market Detail Modal (Role-Based)
+    // =========================================
+    function renderMapStatus(m) {
+      var el = document.getElementById('stall-map-status');
+      if (!m.mapUpdated) {
+        el.className = 'map-status-banner unverified';
+        el.innerHTML = '<div class="map-status-title">⚠️ ยังไม่ update (ข้อมูลตัวอย่าง) — กรุณาโทร/ทัก LINE สอบถามเจ้าของตลาดก่อนจอง</div>';
+      } else {
+        el.className = 'map-status-banner verified';
+        el.innerHTML = '<div class="map-status-title">✅ อัปเดตล่าสุด: วันนี้ ' + m.mapUpdatedAt + '</div>';
+      }
+    }
+
+    function openMarketDetail(id) {
+      activeMarketId = id;
+      var m = markets.find(function (x) { return x.id === id; });
+      if (!m) return;
+
+      document.getElementById('md-title').textContent = m.emoji + ' ' + m.name;
+      document.getElementById('md-zone-hours').textContent = m.district + ' • ' + m.hours;
+      document.getElementById('md-contact').textContent = '📞 ' + m.contact;
+
+      var statusBadge = m.openToday
+        ? '<span class="badge badge-open">● เปิดวันนี้</span>'
+        : '<span class="badge badge-closed">○ ปิดวันนี้</span>';
+      var distBadge = '';
+      if (nearMeActive && userLocation && typeof m.lat === 'number' && typeof m.lng === 'number') {
+        var km = getDistanceKm(userLocation.lat, userLocation.lng, m.lat, m.lng);
+        distBadge = ' <span class="badge badge-distance">📍 ' + formatDistance(km) + '</span>';
+      }
+
+      document.getElementById('md-badges').innerHTML =
+        statusBadge + distBadge + ' ' + getWeatherBadge(m) + ' ' + getAreaBadge(m.areaType) + ' ' + getTimeBadge(m.timeTag) + ' ' + getParkingBadge(m);
+
+      var areaLabels = { indoor: '🏢 ในร่ม', outdoor: '☀️ กลางแจ้ง', hybrid: '🌤️ ในร่ม + กลางแจ้ง' };
+      var areaBox = document.getElementById('md-area-summary');
+      areaBox.className = 'summary-box ' + m.areaType;
+      areaBox.innerHTML = '<strong>พื้นที่ตลาด:</strong> ' + areaLabels[m.areaType] + ' — ' + m.areaNote;
+
+      updateWeatherAdvisory(m);
+
+      var parkLabels = { free: '🅿️ ลานจอดรถฟรี', paid: '🅿️ มีค่าจอดรถ', street: '🅿️ จอดข้างทาง' };
+      var parkBox = document.getElementById('md-parking-summary');
+      parkBox.className = 'summary-box parking-' + m.parkingType;
+      parkBox.innerHTML = '<strong>ที่จอดรถ:</strong> ' + parkLabels[m.parkingType] + ' — ' + m.parkingNote;
+
+      var mapsBtn = document.getElementById('md-maps-btn');
+      if (mapsBtn) {
+        mapsBtn.href = getGoogleMapsUrl(m);
+      }
+
+      // Seller-only Stall Layout Map
+      var stallSection = document.getElementById('md-stall-section');
+      if (currentMode === 'seller') {
+        stallSection.style.display = 'block';
+        renderMapStatus(m);
+        renderStalls(m);
+        var preview = document.getElementById('custom-map-preview');
+        if (m.customMapUrl) {
+          preview.src = m.customMapUrl;
+          preview.style.display = 'block';
+        } else {
+          preview.style.display = 'none';
+        }
+      } else {
+        stallSection.style.display = 'none';
+      }
+
+      // Seller-only Conditional Market Rules (strictly hidden if rules empty or Buyer mode)
+      var rulesSection = document.getElementById('md-rules-section');
+      var rulesList = document.getElementById('md-rules-list');
+      if (currentMode === 'seller' && Array.isArray(m.rules) && m.rules.length > 0) {
+        rulesList.innerHTML = m.rules.map(function (r) { return '<li>' + r + '</li>'; }).join('');
+        rulesSection.style.display = 'block';
+      } else {
+        rulesList.innerHTML = '';
+        rulesSection.style.display = 'none';
+      }
+
+      // Seller-only "+ เพิ่มร้านค้าของคุณในตลาดนี้"
+      document.getElementById('md-add-vendor-btn').style.display = currentMode === 'seller' ? 'block' : 'none';
+      document.getElementById('stall-detail-box').classList.remove('show');
+      renderVendors(m);
+      document.getElementById('market-detail-modal').classList.add('open');
+    }
+
+    function renderStalls(m) {
+      function renderBtn(b) {
+        var label = b.status === 'available' ? b.price + 'บ.' : 'เต็ม';
+        return (
+          '<button type="button" class="stall-btn ' + b.status + '" onclick="handleStallClick(\'' + b.id + '\')">' +
+            '<div class="stall-id">' + b.id + '</div>' +
+            '<div class="stall-price">' + label + '</div>' +
+          '</button>'
+        );
+      }
+      document.getElementById('stall-row-a').innerHTML = m.booths.filter(function (b) { return b.zone === 'A'; }).map(renderBtn).join('');
+      document.getElementById('stall-row-b').innerHTML = m.booths.filter(function (b) { return b.zone === 'B'; }).map(renderBtn).join('');
+    }
+
+    function handleStallClick(boothId) {
+      var m = markets.find(function (x) { return x.id === activeMarketId; });
+      if (!m) return;
+      var booth = m.booths.find(function (b) { return b.id === boothId; });
+      if (!booth) return;
+
+      if (ownerMode) {
+        booth.status = booth.status === 'available' ? 'booked' : 'available';
+        m.mapUpdated = true;
+        m.mapUpdatedAt = getCurrentTimeLabel();
+        renderMapStatus(m);
+        renderStalls(m);
+        renderMarkets();
+        showToast('อัปเดตล็อค ' + booth.id + ' เป็น "' + (booth.status === 'available' ? 'ว่าง' : 'เต็ม') + '" แล้ว');
+        return;
+      }
+
+      var box = document.getElementById('stall-detail-box');
+      var statusText = booth.status === 'available' ? '🟢 ว่างพร้อมจอง' : '🔴 จองแล้ว';
+      box.innerHTML =
+        '<div style="font-weight:800; margin-bottom:4px;">ล็อค ' + booth.id + ' (' + (booth.zone === 'A' ? '🏢 ในร่ม' : '☀️ กลางแจ้ง') + ') • ' + statusText + '</div>' +
+        '<div>ขนาด: <strong>' + booth.size + '</strong> | ราคา: <strong>' + booth.price + ' บาท/วัน</strong></div>' +
+        '<div>จุดเด่น: ' + booth.landmark + '</div>' +
+        '<div class="action-row">' +
+          '<a href="tel:' + m.phone + '" class="btn-call">📞 โทรจอง</a>' +
+          '<button type="button" class="btn-line" onclick="showToast(\'LINE ID: ' + m.lineId + '\')">💬 LINE ' + m.lineId + '</button>' +
+        '</div>';
+      box.classList.add('show');
+    }
+
+    function toggleOwnerMode() {
+      var toggle = document.getElementById('owner-mode-toggle');
+      if (toggle.checked && !requireSellerLogin()) {
+        toggle.checked = false;
+        return;
+      }
+      ownerMode = toggle.checked;
+      document.getElementById('custom-map-upload').classList.toggle('show', ownerMode);
+      showToast(ownerMode ? 'เปิดโหมดเจ้าของตลาดแล้ว แตะล็อคเพื่อสลับว่าง/เต็ม' : 'ปิดโหมดเจ้าของตลาดแล้ว');
+    }
+
+    function handleMapImageUpload(e) {
+      var file = e.target.files[0];
+      if (!file) return;
+      var m = markets.find(function (x) { return x.id === activeMarketId; });
+      if (!m) return;
+      var url = URL.createObjectURL(file);
+      m.customMapUrl = url;
+      m.mapUpdated = true;
+      m.mapUpdatedAt = getCurrentTimeLabel();
+      renderMapStatus(m);
+      var preview = document.getElementById('custom-map-preview');
+      preview.src = url;
+      preview.style.display = 'block';
+      showToast('อัปโหลดรูปผังตลาดเรียบร้อยแล้ว');
+    }
+
+    // =========================================
+    // Vendors
+    // =========================================
+    function renderVendors(m) {
+      var q = document.getElementById('search-input').value.trim().toLowerCase();
+      document.getElementById('md-vendor-count').textContent = m.vendors.length + ' ร้าน';
+      var el = document.getElementById('md-vendor-list');
+      if (m.vendors.length === 0) {
+        el.innerHTML = '<div class="empty-state" style="padding:14px;">ยังไม่มีร้านค้าลงทะเบียนในตลาดนี้</div>';
+        return;
+      }
+      el.innerHTML = m.vendors.map(function (v) {
+        var isMatch = vendorMatchesQuery(v, q);
+        var matchBadge = isMatch ? '<span class="badge badge-match" style="margin-bottom:4px;">ตรงกับคำค้นหา</span>' : '';
+        var catText = v.category ? ' • ' + v.category : '';
+        return (
+          '<div class="vendor-card' + (isMatch ? ' search-match' : '') + '">' +
+            '<div>' +
+              matchBadge +
+              '<div class="vendor-name">' + v.name + '</div>' +
+              '<div class="vendor-menu">' + v.menu + catText + ' • ราคา ' + v.price + ' บ.</div>' +
+              '<div class="vendor-menu">📍 ' + v.stall + '</div>' +
+            '</div>' +
+            '<span class="badge ' + (v.open ? 'badge-open' : 'badge-closed') + '">' + (v.open ? 'เปิดวันนี้' : 'หยุด') + '</span>' +
+          '</div>'
+        );
+      }).join('');
+    }
+
+    function openAddVendorModal() {
+      if (!activeMarketId) return;
+      if (!requireSellerLogin()) return;
+      document.getElementById('add-vendor-modal').classList.add('open');
+    }
+
+    function submitNewVendor(e) {
+      e.preventDefault();
+      var m = markets.find(function (x) { return x.id === activeMarketId; });
+      if (!m) return;
+      var newVendor = {
+        name: document.getElementById('nv-name').value.trim(),
+        category: document.getElementById('nv-category').value.trim() || 'ทั่วไป',
+        menu: document.getElementById('nv-menu').value.trim(),
+        price: document.getElementById('nv-price').value.trim() || '30-60',
+        stall: document.getElementById('nv-stall').value.trim(),
+        open: document.getElementById('nv-status').value === 'true'
+      };
+      m.vendors.unshift(newVendor);
+      e.target.reset();
+      closeModal('add-vendor-modal');
+      renderVendors(m);
+      renderMarkets();
+      showToast('เพิ่มร้าน "' + newVendor.name + '" เรียบร้อยแล้ว');
+    }
+
+    // =========================================
+    // Add Market Modal
+    // =========================================
+    function openAddMarketModal() {
+      if (!requireSellerLogin()) return;
+      document.getElementById('add-market-modal').classList.add('open');
+    }
+
+    function selectAreaType(val) {
+      document.getElementById('nm-area-type').value = val;
+      document.querySelectorAll('#area-selector .select-btn').forEach(function (btn) {
+        btn.classList.toggle('active', btn.dataset.area === val);
+      });
+    }
+
+    function selectTimeTag(val) {
+      document.getElementById('nm-time-tag').value = val;
+      document.querySelectorAll('#time-selector .select-btn').forEach(function (btn) {
+        btn.classList.toggle('active', btn.dataset.time === val);
+      });
+    }
+
+    function selectParkingType(val) {
+      document.getElementById('nm-parking-type').value = val;
+      document.querySelectorAll('#parking-selector .select-btn').forEach(function (btn) {
+        btn.classList.toggle('active', btn.dataset.parking === val);
+      });
+    }
+
+    function submitNewMarket(e) {
+      e.preventDefault();
+      var areaType = document.getElementById('nm-area-type').value;
+      var timeTag = document.getElementById('nm-time-tag').value;
+      var parkingType = document.getElementById('nm-parking-type').value;
+      var parkingNote = document.getElementById('nm-parking-note').value.trim();
+      var rawRules = document.getElementById('nm-rules').value;
+      var parsedRules = rawRules
+        .split('\n')
+        .map(function (line) { return line.trim(); })
+        .filter(function (line) { return line.length > 0; });
+
+      var areaNotes = {
+        indoor: 'มีหลังคาคลุม กันแดดกันฝน',
+        outdoor: 'ลานเปิดโล่ง แนะนำเตรียมเต็นท์/ร่ม',
+        hybrid: 'มีทั้งโซนมีหลังคาและลานโล่ง'
+      };
+      var defaultParkingNotes = {
+        free: 'มีลานจอดรถฟรีสำหรับผู้มาเดินตลาด',
+        paid: 'มีลานจอดรถคิดค่าบริการ',
+        street: 'จอดบริเวณข้างทางรอบตลาด'
+      };
+
+      var newMarket = {
+        id: 'm' + Date.now(),
+        name: document.getElementById('nm-name').value.trim(),
+        district: document.getElementById('nm-district').value.trim(),
+        hours: document.getElementById('nm-hours').value.trim(),
+        lat: 13.99 + (Math.random() - 0.5) * 0.08,
+        lng: 100.65 + (Math.random() - 0.5) * 0.08,
+        openToday: true,
+        areaType: areaType,
+        areaNote: areaNotes[areaType],
+        timeTag: timeTag,
+        parkingType: parkingType,
+        parkingNote: parkingNote || defaultParkingNotes[parkingType],
+        weather: { status: 'sunny', updatedAt: getCurrentTimeLabel() },
+        emoji: '🛍️',
+        contact: document.getElementById('nm-contact').value.trim() || 'ติดต่อสำนักงานตลาด',
+        phone: '081-000-0000',
+        lineId: '@nadnaidee',
+        mapX: 80 + Math.floor(Math.random() * 240),
+        mapY: 45 + Math.floor(Math.random() * 110),
+        mapUpdated: false,
+        mapUpdatedAt: null,
+        customMapUrl: '',
+        rules: parsedRules,
+        booths: createDefaultBooths(150, 120),
+        vendors: []
+      };
+
+      markets.unshift(newMarket);
+      e.target.reset();
+      selectAreaType('indoor');
+      selectTimeTag('night');
+      selectParkingType('free');
+      closeModal('add-market-modal');
+      resetFilters();
+      renderMapPins();
+      showToast('เพิ่มตลาด "' + newMarket.name + '" เรียบร้อยแล้ว');
+    }
+
+    // =========================================
+    // Help & Onboarding Modals
+    // =========================================
+    function openHelpModal() {
+      document.getElementById('help-modal').classList.add('open');
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.remove('open');
+    }
+
+    function closeOnBackdrop(e, id) {
+      if (e.target.id === id) closeModal(id);
+    }
+
+    function updateOnboardingUI() {
+      var s = onboardSteps[onboardStep];
+      document.getElementById('ob-step-badge').textContent = s.badge;
+      document.getElementById('ob-emoji').textContent = s.emoji;
+      document.getElementById('ob-title').textContent = s.title;
+      document.getElementById('ob-desc').textContent = s.desc;
+      for (var i = 0; i < 3; i++) {
+        document.getElementById('ob-dot-' + i).classList.toggle('active', i === onboardStep);
+      }
+      document.getElementById('ob-btn-back').style.display = onboardStep === 0 ? 'none' : 'inline-block';
+      document.getElementById('ob-btn-next').textContent = onboardStep === 2 ? 'เริ่มใช้งานเลย' : 'ถัดไป';
+    }
+
+    function nextOnboardStep() {
+      if (onboardStep < 2) {
+        onboardStep++;
+        updateOnboardingUI();
+      } else {
+        finishOnboarding();
+      }
+    }
+
+    function prevOnboardStep() {
+      if (onboardStep > 0) {
+        onboardStep--;
+        updateOnboardingUI();
+      }
+    }
+
+    function finishOnboarding() {
+      try {
+        localStorage.setItem('nadnaidee_onboarded', 'true');
+      } catch (e) {}
+      closeModal('onboarding-modal');
+    }
+
+    function replayOnboarding() {
+      closeModal('help-modal');
+      onboardStep = 0;
+      updateOnboardingUI();
+      document.getElementById('onboarding-modal').classList.add('open');
+    }
+
+    // =========================================
+    // App Initialization
+    // =========================================
+    window.addEventListener('DOMContentLoaded', function () {
+      loadSellerUser();
+      updateSellerAuthUI();
+      renderRegionalWeather();
+      renderMapPins();
+      renderMarkets();
+
+      var seen = false;
+      try {
+        seen = Boolean(localStorage.getItem('nadnaidee_onboarded'));
+      } catch (e) {
+        seen = false;
+      }
+
+      if (!seen) {
+        updateOnboardingUI();
+        document.getElementById('onboarding-modal').classList.add('open');
+      }
+    });
+  </script>
+</body>
+</html>
