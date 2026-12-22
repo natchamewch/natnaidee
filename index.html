@@ -144,15 +144,16 @@
       border: none;
       background: transparent;
       color: #ffffff;
-      font-size: 14.5px;
+      font-size: 14px;
       font-weight: 700;
-      padding: 11px 10px;
+      padding: 11px 8px;
       border-radius: 999px;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 6px;
+      gap: 5px;
+      white-space: nowrap;
       transition: all 0.18s ease;
     }
 
@@ -322,6 +323,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 8px;
       background: var(--surface-soft);
       border-bottom: 1px solid var(--border);
       cursor: pointer;
@@ -329,12 +331,15 @@
     }
 
     .map-title {
-      font-size: 13.5px;
+      font-size: 13px;
       font-weight: 700;
       color: var(--text);
       display: flex;
       align-items: center;
       gap: 6px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     .map-toggle {
@@ -342,6 +347,7 @@
       color: var(--primary-dark);
       font-weight: 700;
       white-space: nowrap;
+      flex-shrink: 0;
     }
 
     .map-body {
@@ -821,11 +827,22 @@
     </div>
 
     <div id="sellerBanner" class="seller-banner">
-      🛒 โหมดผู้ขายเปิดอยู่: แสดงข้อมูลค่าเช่าล็อค เวลาตั้งร้าน และเบอร์ติดต่อจองพื้นที่ของแต่ละตลาด
+      <div style="margin-bottom:8px;">
+        🛒 โหมดผู้ขายเปิดอยู่: แสดงข้อมูลค่าเช่าล็อค เวลาตั้งร้าน และเบอร์ติดต่อจองพื้นที่ของแต่ละตลาด
+      </div>
+      <a
+        href="https://forms.gle/hb4vvqP6r3iiThuT8"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="btn btn-detail"
+        style="width:100%; font-size:12.5px; padding:8px 12px; background:#ffffff;"
+      >
+        📢 เจ้าของตลาด: ส่งแผนผังล็อค / อัปเดตข้อมูลตลาดฟรี
+      </a>
     </div>
 
     <div class="status-bar">
-      <span id="resultSummary">แสดง 37 จาก 37 ตลาด</span>
+      <span id="resultSummary">แสดง 41 จาก 41 ตลาด</span>
       <span id="geoStatus" class="geo-status"></span>
     </div>
 
@@ -899,6 +916,19 @@
           </ul>
         </div>
         <div class="info-block">
+          <div class="info-label">📢 สำหรับเจ้าของตลาด / ผู้ดูแลตลาด</div>
+          <div style="margin-bottom:8px;">ต้องการส่งรูปแผนผังล็อค อัปเดตค่าเช่า หรือเพิ่มตลาดนัดใหม่ลงในแอปฯ นัดไหนดี สามารถส่งข้อมูลเข้ามาได้ฟรีครับ</div>
+          <a
+            href="https://forms.gle/hb4vvqP6r3iiThuT8"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn-detail"
+            style="width:100%; font-size:12.5px; padding:8px 12px; background:#ffffff;"
+          >
+            📝 เปิดฟอร์มส่งแผนผัง / อัปเดตข้อมูลตลาด
+          </a>
+        </div>
+        <div class="info-block">
           <div class="info-label">❤️ รายการโปรดและการนำทาง</div>
           <div>กดปุ่ม <strong>❤️</strong> บนการ์ดตลาดเพื่อบันทึกไว้ในแท็บ “รายการโปรด” กดปุ่ม <strong>“ดูรายละเอียด”</strong> เพื่อดูข้อมูลเต็ม หรือกด <strong>“นำทาง Google Maps”</strong> เพื่อเปิดเส้นทางทันที</div>
         </div>
@@ -914,7 +944,7 @@
       'use strict';
 
       // ============================================================
-      // 37 UNIQUE VERIFIED MARKETS (m1 - m37)
+      // 41 UNIQUE VERIFIED MARKETS (m1 - m41)
       // Strictly excludes "ตลาดนัดนายกเสือ คลอง 10" — Zero duplicates
       // ============================================================
       var MARKETS = [
@@ -1620,6 +1650,82 @@
           keywords: 'วัดสุน วัดสุนทริการาม คลอง12 คลอง 12 หนองเสือ หนองสามวัง วันศุกร์ ตาจอร์ส วัด',
           boothFee: 'สอบถามหน้างาน',
           rules: ['ตั้งร้านเฉพาะวันศุกร์ช่วงบ่าย (เปิดขายประมาณ 15:00–20:00 น.)', 'เตรียมเต็นท์หรือร่มและไฟส่องสว่างสำหรับช่วงค่ำ']
+        },
+        {
+          id: 'm38',
+          name: 'Rangsit Night Market',
+          district: 'อ.ธัญบุรี • ถ.รังสิต–นครนายก ต.ประชาธิปัตย์',
+          hours: 'ช่วงเย็น–ค่ำ',
+          lat: 13.9904, lng: 100.6258,
+          areaType: 'outdoor',
+          areaNote: 'ตลาดกลางคืนโซนรังสิต ห่างฟิวเจอร์พาร์ค ~1.5 กม. เน้น Food Truck ลานเบียร์ ดนตรีสด และร้านอาหาร',
+          timeTag: 'night',
+          parkingType: 'free',
+          parkingNote: 'มีพื้นที่จอดรถสำหรับลูกค้า',
+          emoji: '🌙',
+          contact: 'ฝ่ายจองพื้นที่ โทร. 091-979-9551 / 089-662-6681 (Line: @612hpsqv)',
+          phone: '091-979-9551',
+          tags: [],
+          keywords: 'rangsit night market รังสิตไนท์มาร์เก็ต food truck กลางคืน ฟิวเจอร์พาร์ค คลอง1 คลอง 1',
+          boothFee: 'รายเดือนเริ่มต้น 4,500–6,000 บ. (ขนาด 2x2 ม.)',
+          rules: ['ติดต่อจองล็อคล่วงหน้าผ่านโทรหรือ Line @612hpsqv']
+        },
+        {
+          id: 'm39',
+          name: 'ตลาดสายคลอง รังสิต (คลอง 1)',
+          district: 'อ.ธัญบุรี • 189 ถ.รังสิต–นครนายก คลอง 1 ต.ประชาธิปัตย์',
+          hours: 'พุธ–จันทร์ 16:00–00:00 น. (หยุดวันอังคาร แนะนำโทรเช็กก่อน)',
+          lat: 13.9912, lng: 100.6310,
+          areaType: 'outdoor',
+          areaNote: 'ตลาดนัดเย็น–ดึก เลยไปรษณีย์คลอง 1 เน้นของกิน ดนตรีสด และร้านค้าชิลล์ๆ',
+          timeTag: 'night',
+          parkingType: 'free',
+          parkingNote: 'มีลานจอดรถรองรับหน้าโครงการ',
+          emoji: '🍢',
+          contact: 'คุณพิมพ์ (จองล็อค) โทร. 065-494-8351',
+          phone: '065-494-8351',
+          tags: [],
+          keywords: 'สายคลอง คลอง1 คลอง 1 รังสิต ประชาธิปัตย์ ไปรษณีย์คลอง1 ตลาดกลางคืน',
+          boothFee: 'วันละ 200 บาท / รายเดือนเริ่มต้น 4,000 บาท (2x2, 3x3, 4x4 ม.)',
+          rules: ['ติดต่อจองล็อคและเช็กวันเปิดขายกับคุณพิมพ์ 065-494-8351 ล่วงหน้า']
+        },
+        {
+          id: 'm40',
+          name: 'ตลาดกลางลาดสวาย (ลำลูกกา คลอง 4)',
+          district: 'อ.ลำลูกกา • คลอง 4 ต.ลาดสวาย',
+          hours: 'ตลาดสดทุกวัน • โซนตลาดนัด อ./พ./ส./อา. 16:00–21:00 น.',
+          lat: 13.9631, lng: 100.6845,
+          areaType: 'hybrid',
+          areaNote: 'ตลาดขนาดใหญ่โซนลำลูกกา คลอง 4 คึกคักมาก มีของสด อาหารสำเร็จรูป และโซนตลาดนัดเย็น',
+          timeTag: 'both',
+          parkingType: 'free',
+          parkingNote: 'มีลานจอดรถขนาดใหญ่รองรับจำนวนมาก',
+          emoji: '🛒',
+          contact: 'สำนักงานตลาดกลางลาดสวาย โทร. 02-198-9099 / 090-006-8789 (Line: @ladsawaimarket)',
+          phone: '02-198-9099',
+          tags: [],
+          keywords: 'ลาดสวาย ตลาดกลางลาดสวาย ลำลูกกา คลอง4 คลอง 4',
+          boothFee: 'โซนตลาดนัดเริ่มต้น 120 บาท/วัน',
+          rules: ['โซนตลาดนัดเปิดอังคาร พุธ เสาร์ อาทิตย์ 16:00–21:00 น.', 'ติดต่อ Line @ladsawaimarket เพื่อตรวจสอบพื้นที่ว่าง']
+        },
+        {
+          id: 'm41',
+          name: 'ตลาดสุชาติ & ตลาดพรพัฒน์ (รังสิต)',
+          district: 'อ.ธัญบุรี • ตรงข้ามฟิวเจอร์พาร์ค รังสิต ต.ประชาธิปัตย์',
+          hours: 'เปิดทุกวัน (คึกคักตลอดวัน)',
+          lat: 13.9852, lng: 100.6130,
+          areaType: 'hybrid',
+          areaNote: 'ศูนย์กลางตลาดสดและของกินเก่าแก่ในโซนชุมชนเขต 1 เทศบาลนครรังสิต ติดท่ารถรังสิต–ปทุมธานี',
+          timeTag: 'morning',
+          parkingType: 'paid',
+          parkingNote: 'จอดรถได้บริเวณรอบโครงการตลาด (มีค่าบริการ)',
+          emoji: '🥬',
+          contact: 'ติดต่อสำนักงานตลาดหน้างาน',
+          phone: '',
+          tags: [],
+          keywords: 'สุชาติ พรพัฒน์ รังสิต ฟิวเจอร์พาร์ค ประชาธิปัตย์ ท่ารถ ตลาดสด',
+          boothFee: 'สอบถามสำนักงานตลาดหน้างาน',
+          rules: ['ตรวจสอบพื้นที่ว่างและรอบเวลาขายกับสำนักงานตลาดหน้างาน']
         }
       ];
 
@@ -1806,6 +1912,7 @@
 
       // ============================================================
       // PATHUM THANI GEOGRAPHIC VECTOR LAYERS (Canals & Roads)
+      // Only label major canals (1, 5, 10, 13) to avoid clutter
       // ============================================================
       var MAP_CANALS = [
         {
@@ -1815,17 +1922,17 @@
           width: 3.2
         },
         { name: 'คลอง 1', coords: [[13.920, 100.635], [14.130, 100.635]], labelAt: [14.050, 100.635], width: 1.2 },
-        { name: 'คลอง 2', coords: [[13.920, 100.653], [14.130, 100.653]], labelAt: [14.050, 100.653], width: 1.2 },
-        { name: 'คลอง 3', coords: [[13.920, 100.672], [14.130, 100.672]], labelAt: [14.050, 100.672], width: 1.2 },
-        { name: 'คลอง 4', coords: [[13.920, 100.692], [14.130, 100.692]], labelAt: [14.050, 100.692], width: 1.2 },
+        { name: 'คลอง 2', coords: [[13.920, 100.653], [14.130, 100.653]], labelAt: null, width: 1.1 },
+        { name: 'คลอง 3', coords: [[13.920, 100.672], [14.130, 100.672]], labelAt: null, width: 1.1 },
+        { name: 'คลอง 4', coords: [[13.920, 100.692], [14.130, 100.692]], labelAt: null, width: 1.1 },
         { name: 'คลอง 5', coords: [[13.920, 100.713], [14.130, 100.713]], labelAt: [14.050, 100.713], width: 1.2 },
-        { name: 'คลอง 6', coords: [[13.920, 100.734], [14.130, 100.734]], labelAt: [14.050, 100.734], width: 1.2 },
-        { name: 'คลอง 7', coords: [[13.920, 100.755], [14.130, 100.755]], labelAt: [14.050, 100.755], width: 1.2 },
-        { name: 'คลอง 8', coords: [[13.920, 100.778], [14.130, 100.778]], labelAt: [14.050, 100.778], width: 1.2 },
-        { name: 'คลอง 9', coords: [[13.920, 100.800], [14.130, 100.800]], labelAt: [14.050, 100.800], width: 1.2 },
-        { name: 'คลอง 10', coords: [[13.920, 100.822], [14.130, 100.822]], labelAt: [14.060, 100.822], width: 1.2 },
-        { name: 'คลอง 11', coords: [[13.920, 100.842], [14.135, 100.842]], labelAt: [14.068, 100.842], width: 1.3 },
-        { name: 'คลอง 12', coords: [[13.920, 100.861], [14.135, 100.861]], labelAt: [14.068, 100.861], width: 1.3 },
+        { name: 'คลอง 6', coords: [[13.920, 100.734], [14.130, 100.734]], labelAt: null, width: 1.1 },
+        { name: 'คลอง 7', coords: [[13.920, 100.755], [14.130, 100.755]], labelAt: null, width: 1.1 },
+        { name: 'คลอง 8', coords: [[13.920, 100.778], [14.130, 100.778]], labelAt: null, width: 1.1 },
+        { name: 'คลอง 9', coords: [[13.920, 100.800], [14.130, 100.800]], labelAt: null, width: 1.1 },
+        { name: 'คลอง 10', coords: [[13.920, 100.822], [14.130, 100.822]], labelAt: [14.090, 100.822], width: 1.2 },
+        { name: 'คลอง 11', coords: [[13.920, 100.842], [14.135, 100.842]], labelAt: null, width: 1.1 },
+        { name: 'คลอง 12', coords: [[13.920, 100.861], [14.135, 100.861]], labelAt: null, width: 1.1 },
         { name: 'คลอง 13', coords: [[13.920, 100.882], [14.135, 100.882]], labelAt: [14.080, 100.882], width: 1.3 }
       ];
 
@@ -1889,7 +1996,6 @@
         var isAll = state.mapRadius === 'all';
         var radiusKm = isAll ? 30 : (parseFloat(state.mapRadius) || 10);
 
-        // Dynamic zoom scaling tiers
         var zoomStyle;
         if (isAll) {
           zoomStyle = { markerSize: 7, fontSize: 8, padX: 3.5, padY: 2, roadFont: 7, canalFont: 6.5, strokeW: 1.2 };
@@ -1978,8 +2084,7 @@
           }
         });
 
-        // 3. Filter & sort visible markets (closest get label priority)
-        // BUG FIX: Auto-widen radius if selected radius returns 0 markets so map never gets stuck at "พบ 0 ตลาด"
+        // 3. Filter & sort visible markets
         var effectiveRadiusKm = radiusKm;
         var usedFallbackWiden = false;
         var visibleMarkets = isAll
@@ -2016,7 +2121,6 @@
           mapHintText.textContent = 'แตะหมุดสีส้มเพื่อดูรายละเอียด • เส้นฟ้า = คลอง • เส้นเทา/ส้ม = ถนนหลัก';
         }
 
-        // Collision avoidance helpers
         var MARGIN = 3;
         var placedBoxes = [];
 
@@ -2040,7 +2144,7 @@
         mapPinsLayer.appendChild(labelsGroup);
         mapPinsLayer.appendChild(userTopGroup);
 
-        // 4. Bright blue user location diamond marker (TOP layer, completely uncovered)
+        // 4. Bright blue user location diamond marker
         var up = project(center.lat, center.lng);
         if (up.x > 10 && up.x < W - 10 && up.y > 10 && up.y < H - 10) {
           var ds = isAll ? 7 : Math.max(8.5, zoomStyle.markerSize * 0.62);
@@ -2059,7 +2163,6 @@
             h: uH
           };
 
-          // Reserve generous boxes for both the blue diamond pin and its label pill
           placedBoxes.push({ x: up.x - ds - 4, y: up.y - ds - 4, w: (ds + 4) * 2, h: (ds + 4) * 2 });
           placedBoxes.push(uBox);
 
@@ -2132,7 +2235,7 @@
           return { m: m, x: x, y: y, sz: sz, hsz: hsz, isSel: isSel };
         });
 
-        // 6. 8-direction bounding-box collision avoidance for white pill labels
+        // 6. 8-direction collision avoidance for white pill labels
         marketPoints.forEach(function (mp) {
           var fs = mp.isSel ? zoomStyle.fontSize + 1 : zoomStyle.fontSize;
           var text = getShortName(mp.m.name);
@@ -2141,14 +2244,14 @@
           var gap = mp.hsz + 5;
 
           var candidates = [
-            { x: mp.x - lw / 2, y: mp.y - gap - lh },         // above
-            { x: mp.x - lw / 2, y: mp.y + gap },              // below
-            { x: mp.x + gap, y: mp.y - lh / 2 },              // right
-            { x: mp.x - gap - lw, y: mp.y - lh / 2 },         // left
-            { x: mp.x + gap, y: mp.y - gap - lh * 0.8 },      // top-right
-            { x: mp.x - gap - lw, y: mp.y - gap - lh * 0.8 }, // top-left
-            { x: mp.x + gap, y: mp.y + gap * 0.8 },           // bottom-right
-            { x: mp.x - gap - lw, y: mp.y + gap * 0.8 }       // bottom-left
+            { x: mp.x - lw / 2, y: mp.y - gap - lh },
+            { x: mp.x - lw / 2, y: mp.y + gap },
+            { x: mp.x + gap, y: mp.y - lh / 2 },
+            { x: mp.x - gap - lw, y: mp.y - lh / 2 },
+            { x: mp.x + gap, y: mp.y - gap - lh * 0.8 },
+            { x: mp.x - gap - lw, y: mp.y - gap - lh * 0.8 },
+            { x: mp.x + gap, y: mp.y + gap * 0.8 },
+            { x: mp.x - gap - lw, y: mp.y + gap * 0.8 }
           ];
 
           var chosen = null;
@@ -2276,6 +2379,9 @@
         var callBtnHtml = m.phone
           ? '<a href="tel:' + escapeHtml(m.phone) + '" class="btn btn-call">📞 โทร ' + escapeHtml(m.phone) + '</a>'
           : '';
+        var layoutBtnHtml = m.layoutImg
+          ? '<a href="' + escapeHtml(m.layoutImg) + '" target="_blank" rel="noopener noreferrer" class="btn btn-detail">🗺️ ดูแผนผังล็อคตลาด</a>'
+          : '';
 
         modalContent.innerHTML =
           '<div class="badge-row" style="margin-bottom:12px;">' + buildBadgesHtml(m) + '</div>' +
@@ -2284,7 +2390,7 @@
           '<div class="info-block"><div class="info-label">🅿️ ที่จอดรถ</div><div>' + escapeHtml(m.parkingNote) + '</div></div>' +
           '<div class="info-block"><div class="info-label">☎️ ติดต่อสอบถาม</div><div>' + escapeHtml(m.contact) + '</div></div>' +
           sellerSection +
-          '<div class="modal-actions">' + callBtnHtml +
+          '<div class="modal-actions">' + callBtnHtml + layoutBtnHtml +
             '<a href="' + mapsUrl + '" target="_blank" rel="noopener noreferrer" class="btn btn-map">🗺️ นำทาง Google Maps</a>' +
           '</div>';
 
