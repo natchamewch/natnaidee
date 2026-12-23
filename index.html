@@ -4,6 +4,20 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>นัดไหนดี — ตลาดนัดใกล้ฉัน รังสิต-ปทุมฯ</title>
+  <meta name="description" content="รวมตลาดนัดปทุมธานี–รังสิต 41 แห่ง พร้อมแผนที่ออฟไลน์ เวลาเปิด-ปิด ค่าเช่าล็อค และเบอร์ติดต่อจองพื้นที่ ครบจบสำหรับทั้งผู้ซื้อและผู้ขาย" />
+  <meta name="theme-color" content="#f2643b" />
+  <!-- Open Graph / Social Share Preview -->
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="th_TH" />
+  <meta property="og:title" content="นัดไหนดี — ตลาดนัดใกล้ฉัน รังสิต-ปทุมฯ" />
+  <meta property="og:description" content="รวมตลาดนัดปทุมธานี–รังสิต 41 แห่ง ค้นหาที่ซื้อ-ที่ขาย พร้อมแผนที่ออฟไลน์ เวลาเปิด-ปิด และค่าเช่าล็อค" />
+  <!-- หากอัปโหลดรูปปกขึ้น GitHub แล้ว สามารถเปลี่ยน URL ด้านล่างเป็นลิงก์รูปจริงได้ เช่น ./og-cover.jpg -->
+  <meta property="og:image" content="./og-cover.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="นัดไหนดี — ตลาดนัดใกล้ฉัน รังสิต-ปทุมฯ" />
+  <meta name="twitter:description" content="รวมตลาดนัดปทุมธานี–รังสิต 41 แห่ง ค้นหาที่ซื้อ-ที่ขาย ครบจบในแอปฯ เดียว" />
+  <!-- Favicon (inline SVG warm coral pin icon) -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23f2643b'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-size='34'%3E%F0%9F%93%8D%3C/text%3E%3C/svg%3E" />
   <style>
     :root {
       --bg: #fff8f3;
@@ -600,6 +614,170 @@
     .badge.paid { background: #fee2e2; color: #991b1b; }
     .badge.temple { background: #fef9c3; color: #854d0e; }
     .badge.vintage { background: #fce7f3; color: #9d174d; }
+    .badge.featured { background: #ffedd5; color: #9a3412; border: 1px solid #fdba74; }
+
+    /* In-Market Shops Section (Featured / Sponsored Ready) */
+    .shops-section {
+      margin: 12px 0;
+    }
+
+    .shops-title {
+      font-size: 13px;
+      font-weight: 800;
+      color: #9a3412;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .shop-card {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 11px 13px;
+      margin-bottom: 8px;
+    }
+
+    .shop-card.featured {
+      background: #fff7ed;
+      border: 1.5px solid #fb923c;
+      box-shadow: 0 4px 12px rgba(251, 146, 60, 0.16);
+    }
+
+    .shop-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 5px;
+    }
+
+    .shop-name {
+      font-size: 15px;
+      font-weight: 800;
+      color: #0f172a;
+    }
+
+    .shop-badge-featured {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: linear-gradient(135deg, #f59e0b 0%, #ea580c 100%);
+      color: #ffffff;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 999px;
+      white-space: nowrap;
+      box-shadow: 0 2px 6px rgba(234, 88, 12, 0.25);
+    }
+
+    .shop-meta {
+      font-size: 12.5px;
+      color: #334155;
+      line-height: 1.45;
+    }
+
+    .shop-meta strong {
+      color: #9a3412;
+    }
+
+    .shop-images-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .shop-img-slot {
+      position: relative;
+      border: 1.5px dashed #fdba74;
+      background: #fffaf5;
+      border-radius: 10px;
+      aspect-ratio: 4 / 3;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .shop-img-slot:hover {
+      border-color: var(--primary);
+      background: #ffedd5;
+    }
+
+    .shop-img-slot.has-img {
+      border-style: solid;
+      border-color: var(--border);
+      background: #0f172a;
+    }
+
+    .shop-img-slot img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .shop-img-placeholder {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 6px;
+      color: #9a3412;
+      font-size: 11px;
+      font-weight: 700;
+      line-height: 1.3;
+    }
+
+    .shop-img-placeholder .icon {
+      font-size: 18px;
+      margin-bottom: 2px;
+    }
+
+    .shop-img-overlay {
+      position: absolute;
+      inset: auto 0 0 0;
+      background: linear-gradient(transparent, rgba(15, 23, 42, 0.72));
+      color: #ffffff;
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 12px 6px 5px;
+      text-align: center;
+      pointer-events: none;
+    }
+
+    .shop-img-clear {
+      position: absolute;
+      top: 4px;
+      right: 4px;
+      width: 22px;
+      height: 22px;
+      border-radius: 999px;
+      border: none;
+      background: rgba(15, 23, 42, 0.75);
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 700;
+      line-height: 1;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 2;
+    }
+
+    .shop-img-input {
+      display: none;
+    }
 
     .seller-box {
       margin-top: 10px;
@@ -659,6 +837,18 @@
     .btn-call {
       background: #0284c7;
       color: #ffffff;
+    }
+
+    .btn-share {
+      background: #fff7ed;
+      color: #c2410c;
+      border: 1.5px solid #fdba74;
+    }
+
+    .btn-share.copied {
+      background: #dcfce7;
+      color: #166534;
+      border-color: #86efac;
     }
 
     .empty-state {
@@ -1058,9 +1248,19 @@
           contact: 'โทร. 082-689-9672',
           phone: '082-689-9672',
           tags: [],
-          keywords: 'RMUTT ราชมงคล คลอง6 นักศึกษา วอล์คกิ้งสตรีท walking street',
+          keywords: 'RMUTT ราชมงคล คลอง6 นักศึกษา วอล์คกิ้งสตรีท walking street เติมหวานป่ะ เค้กช็อคหน้านิ่ม',
           boothFee: 'สอบถามจุดจองล็อคหน้างาน',
-          rules: ['จองล็อคเวลา 14:00 น. (บ่าย 2)', 'เริ่มตั้งร้านได้หลังเวลา 12:30 น.', 'เปิดขายเฉพาะวันอังคาร – พฤหัสบดี']
+          rules: ['จองล็อคเวลา 14:00 น. (บ่าย 2)', 'เริ่มตั้งร้านได้หลังเวลา 12:30 น.', 'เปิดขายเฉพาะวันอังคาร – พฤหัสบดี'],
+          shops: [
+            {
+              name: 'เติมหวานป่ะ',
+              signature: 'เค้กช็อคหน้านิ่ม 25 บาท',
+              location: 'ใกล้ประตู 3',
+              category: 'ขนมหวาน / เบเกอรี่',
+              price: 'เริ่มต้น 25 บาท',
+              featured: true
+            }
+          ]
         },
         {
           id: 'm7',
@@ -1860,6 +2060,28 @@
         renderList();
       }
 
+      // LocalStorage-backed shop image slots (shopImg / menuImg)
+      var shopImages = {};
+      try {
+        var savedShopImgs = window.localStorage.getItem('nadnaidee_shop_imgs');
+        if (savedShopImgs) {
+          var parsedImgs = JSON.parse(savedShopImgs);
+          if (parsedImgs && typeof parsedImgs === 'object') shopImages = parsedImgs;
+        }
+      } catch (e) {}
+
+      function saveShopImages() {
+        try {
+          window.localStorage.setItem('nadnaidee_shop_imgs', JSON.stringify(shopImages));
+        } catch (e) {
+          alert('ไม่สามารถบันทึกรูปได้ (พื้นที่เบราว์เซอร์เต็ม) ลองใช้รูปที่มีขนาดเล็กลงครับ');
+        }
+      }
+
+      function getShopImgKey(marketId, shopIndex, slotType) {
+        return marketId + '_' + shopIndex + '_' + slotType;
+      }
+
       function getFilteredMarkets() {
         var q = state.query.trim().toLowerCase();
         var center = getMapCenter();
@@ -1898,6 +2120,9 @@
         else badges.push('<span class="badge hybrid">☂️ ในร่ม/มีหลังคา</span>');
         if (m.parkingType === 'free') badges.push('<span class="badge free">🅿️ จอดฟรี</span>');
         else badges.push('<span class="badge paid">🅿️ มีค่าจอด</span>');
+        if (Array.isArray(m.shops) && m.shops.some(function (s) { return !!s.featured; })) {
+          badges.push('<span class="badge featured">มีร้านแนะนำ ⭐</span>');
+        }
         return badges.join('');
       }
 
@@ -2383,14 +2608,71 @@
           ? '<a href="' + escapeHtml(m.layoutImg) + '" target="_blank" rel="noopener noreferrer" class="btn btn-detail">🗺️ ดูแผนผังล็อคตลาด</a>'
           : '';
 
+        var shopsHtml = '';
+        if (Array.isArray(m.shops) && m.shops.length > 0) {
+          var sortedShops = m.shops.slice().sort(function (a, b) {
+            return (b.featured ? 1 : 0) - (a.featured ? 1 : 0);
+          });
+          var shopCards = sortedShops.map(function (s, idx) {
+            var isFeat = !!s.featured;
+            var shopKey = getShopImgKey(m.id, idx, 'shopImg');
+            var menuKey = getShopImgKey(m.id, idx, 'menuImg');
+            var shopImgSrc = shopImages[shopKey] || s.shopImg || '';
+            var menuImgSrc = shopImages[menuKey] || s.menuImg || '';
+
+            function buildSlotHtml(key, src, label, icon) {
+              var hasImg = !!src;
+              return (
+                '<label class="shop-img-slot' + (hasImg ? ' has-img' : '') + '" data-img-key="' + escapeHtml(key) + '">' +
+                  '<input type="file" accept="image/*" class="shop-img-input" data-img-key="' + escapeHtml(key) + '" />' +
+                  (hasImg
+                    ? '<img src="' + escapeHtml(src) + '" alt="' + escapeHtml(label) + '" />' +
+                      '<div class="shop-img-overlay">' + escapeHtml(label) + ' (แตะเปลี่ยน)</div>' +
+                      '<button type="button" class="shop-img-clear" data-action="clear-shop-img" data-img-key="' + escapeHtml(key) + '" aria-label="ลบรูป">×</button>'
+                    : '<div class="shop-img-placeholder"><span class="icon">' + icon + '</span><span>' + escapeHtml(label) + '</span></div>'
+                  ) +
+                '</label>'
+              );
+            }
+
+            return (
+              '<div class="shop-card' + (isFeat ? ' featured' : '') + '">' +
+                '<div class="shop-top">' +
+                  '<div class="shop-name">' + escapeHtml(s.name) + '</div>' +
+                  (isFeat ? '<span class="shop-badge-featured">⭐ ร้านค้าแนะนำ</span>' : '') +
+                '</div>' +
+                '<div class="shop-meta">' +
+                  (s.signature ? '<div><strong>เมนูเด่น:</strong> ' + escapeHtml(s.signature) + '</div>' : '') +
+                  (s.category ? '<div><strong>หมวดหมู่:</strong> ' + escapeHtml(s.category) + '</div>' : '') +
+                  (s.price ? '<div><strong>ราคา:</strong> ' + escapeHtml(s.price) + '</div>' : '') +
+                  (s.location ? '<div><strong>พิกัดในตลาด:</strong> ' + escapeHtml(s.location) + '</div>' : '') +
+                '</div>' +
+                '<div class="shop-images-grid">' +
+                  buildSlotHtml(shopKey, shopImgSrc, 'ใส่รูปหน้าร้าน', '🏪') +
+                  buildSlotHtml(menuKey, menuImgSrc, 'ใส่รูปเมนู / สินค้า', '🍰') +
+                '</div>' +
+              '</div>'
+            );
+          }).join('');
+          shopsHtml =
+            '<div class="shops-section">' +
+              '<div class="shops-title">🍽️ ร้านค้าภายในตลาด (' + sortedShops.length + ' ร้าน)</div>' +
+              shopCards +
+            '</div>';
+        }
+
         modalContent.innerHTML =
           '<div class="badge-row" style="margin-bottom:12px;">' + buildBadgesHtml(m) + '</div>' +
+          shopsHtml +
           '<div class="info-block"><div class="info-label">🕒 วันและเวลาเปิด–ปิด</div><div>' + escapeHtml(m.hours) + '</div></div>' +
           '<div class="info-block"><div class="info-label">✨ จุดเด่นและรายละเอียด</div><div>' + escapeHtml(m.areaNote) + '</div></div>' +
           '<div class="info-block"><div class="info-label">🅿️ ที่จอดรถ</div><div>' + escapeHtml(m.parkingNote) + '</div></div>' +
           '<div class="info-block"><div class="info-label">☎️ ติดต่อสอบถาม</div><div>' + escapeHtml(m.contact) + '</div></div>' +
           sellerSection +
-          '<div class="modal-actions">' + callBtnHtml + layoutBtnHtml +
+          '<div class="modal-actions">' +
+            callBtnHtml +
+            layoutBtnHtml +
+            '<button type="button" class="btn btn-share" data-action="share-market" data-id="' + m.id + '">📤 แชร์ / คัดลอกพิกัด</button>' +
             '<a href="' + mapsUrl + '" target="_blank" rel="noopener noreferrer" class="btn btn-map">🗺️ นำทาง Google Maps</a>' +
           '</div>';
 
@@ -2526,6 +2808,78 @@
         }
       });
 
+      modalContent.addEventListener('change', function (ev) {
+        var input = ev.target.closest('.shop-img-input');
+        if (!input || !input.files || !input.files[0]) return;
+        var key = input.getAttribute('data-img-key');
+        var file = input.files[0];
+        var reader = new FileReader();
+        reader.onload = function (loadEv) {
+          var dataUrl = loadEv.target.result;
+          shopImages[key] = dataUrl;
+          saveShopImages();
+          var m = MARKETS.find(function (x) { return x.id === state.selectedMarketId; });
+          if (m) {
+            var center = getMapCenter();
+            var dist = haversineKm(center.lat, center.lng, m.lat, m.lng);
+            openModal(Object.assign({}, m, { distanceKm: dist }));
+          }
+        };
+        reader.readAsDataURL(file);
+      });
+
+      modalContent.addEventListener('click', function (ev) {
+        var shareBtn = ev.target.closest('button[data-action="share-market"]');
+        if (shareBtn) {
+          var shareId = shareBtn.getAttribute('data-id');
+          var targetM = MARKETS.find(function (x) { return x.id === shareId; });
+          if (targetM) {
+            var shareMapsUrl = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(targetM.lat + ',' + targetM.lng);
+            var shareText = targetM.name + ' (' + targetM.district + ')\nเวลาเปิด: ' + targetM.hours + '\nพิกัด Google Maps: ' + shareMapsUrl;
+
+            function markCopied() {
+              var orig = shareBtn.textContent;
+              shareBtn.textContent = '✅ คัดลอกแล้ว!';
+              shareBtn.classList.add('copied');
+              setTimeout(function () {
+                shareBtn.textContent = orig;
+                shareBtn.classList.remove('copied');
+              }, 2000);
+            }
+
+            if (navigator.share) {
+              navigator.share({
+                title: targetM.name + ' — นัดไหนดี',
+                text: shareText,
+                url: shareMapsUrl
+              }).catch(function () {});
+            } else if (navigator.clipboard && navigator.clipboard.writeText) {
+              navigator.clipboard.writeText(shareText).then(markCopied).catch(function () {
+                window.prompt('คัดลอกข้อความด้านล่างเพื่อแชร์:', shareText);
+              });
+            } else {
+              window.prompt('คัดลอกข้อความด้านล่างเพื่อแชร์:', shareText);
+            }
+          }
+          return;
+        }
+        var clearBtn = ev.target.closest('button[data-action="clear-shop-img"]');
+        if (!clearBtn) return;
+        ev.preventDefault();
+        ev.stopPropagation();
+        var key = clearBtn.getAttribute('data-img-key');
+        if (key && shopImages[key]) {
+          delete shopImages[key];
+          saveShopImages();
+          var m = MARKETS.find(function (x) { return x.id === state.selectedMarketId; });
+          if (m) {
+            var center = getMapCenter();
+            var dist = haversineKm(center.lat, center.lng, m.lat, m.lng);
+            openModal(Object.assign({}, m, { distanceKm: dist }));
+          }
+        }
+      });
+
       modalCloseBtn.addEventListener('click', closeModal);
       modalBackdrop.addEventListener('click', function (ev) {
         if (ev.target === modalBackdrop) closeModal();
@@ -2540,6 +2894,14 @@
 
       updateRoleUI();
       renderList();
+
+      // Auto-show welcome/help modal on first visit
+      try {
+        if (!window.localStorage.getItem('nadnaidee_seen_help')) {
+          openHelpModal();
+          window.localStorage.setItem('nadnaidee_seen_help', '1');
+        }
+      } catch (e) {}
     })();
   </script>
 </body>
