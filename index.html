@@ -12,7 +12,7 @@
   <meta property="og:title" content="นัดไหนดี — ตลาดนัดใกล้ฉัน รังสิต-ปทุมฯ" />
   <meta property="og:description" content="รวมตลาดนัดปทุมธานี–รังสิต 41 แห่ง ค้นหาที่ซื้อ-ที่ขาย พร้อมแผนที่ออฟไลน์ เวลาเปิด-ปิด และค่าเช่าล็อค" />
   <!-- หากอัปโหลดรูปปกขึ้น GitHub แล้ว สามารถเปลี่ยน URL ด้านล่างเป็นลิงก์รูปจริงได้ เช่น ./og-cover.jpg -->
-  <meta property="og:image" content="https://natchamewch.github.io/natnaidee/og-cover.jpg" />
+  <meta property="og:image" content="./og-cover.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="นัดไหนดี — ตลาดนัดใกล้ฉัน รังสิต-ปทุมฯ" />
   <meta name="twitter:description" content="รวมตลาดนัดปทุมธานี–รังสิต 41 แห่ง ค้นหาที่ซื้อ-ที่ขาย ครบจบในแอปฯ เดียว" />
@@ -954,6 +954,71 @@
       margin-top: 14px;
       flex-wrap: wrap;
     }
+    .badge.star-market {
+      background: #fef08a;
+      color: #854d0e;
+      border: 1px solid #facc15;
+    }
+    .badge.model-market {
+      background: #ffedd5;
+      color: #9a3412;
+      border: 1px solid #fb923c;
+    }
+    .food-dir-box {
+      margin: 12px 0;
+      background: #fffaf5;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+    }
+    .food-dir-note {
+      font-size: 11.5px;
+      color: #9a3412;
+      margin: 2px 0 8px;
+    }
+    .shop-search-input {
+      width: 100%;
+      padding: 9px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      font-size: 13px;
+      margin-bottom: 8px;
+      outline: none;
+      background: #ffffff;
+    }
+    .shop-search-input:focus {
+      border-color: var(--primary);
+    }
+    .shop-list-compact {
+      max-height: 280px;
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+    .shop-row-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 8px;
+      border-bottom: 1px dashed var(--border);
+      font-size: 13px;
+      color: #1e293b;
+    }
+    .shop-row-item:last-child {
+      border-bottom: none;
+    }
+    .shop-row-num {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--primary-dark);
+      background: var(--primary-light);
+      min-width: 26px;
+      height: 22px;
+      border-radius: 6px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
   </style>
 </head>
 <body>
@@ -1240,7 +1305,7 @@
           hours: 'อังคาร – พฤหัสบดี 16:00–21:30 น. (ปิด จ., ศ.–อา.)',
           lat: 14.0365, lng: 100.7273,
           areaType: 'outdoor',
-          areaNote: 'ถนนคนเดินยอดฮิตในรั้ว มทร.ธัญบุรี ของกิน เสื้อผ้า และเครื่องประดับราคานักศึกษา',
+          areaNote: 'ถนนคนเดินยอดฮิตในรั้ว มทร.ธัญบุรี ของกิน เสื้อผ้า และเครื่องประดับราคานักศึกษา (หมายเหตุ: รายชื่อร้านรวบรวมเฉพาะของกินเท่านั้น • อัปเดตล่าสุด 23 ธันวาคม 2569)',
           timeTag: 'night',
           parkingType: 'free',
           parkingNote: 'ฟรีค่าจอดรถ',
@@ -1248,18 +1313,54 @@
           contact: 'โทร. 082-689-9672',
           phone: '082-689-9672',
           tags: [],
+          recommended: true,
+          isModel: true,
           keywords: 'RMUTT ราชมงคล คลอง6 นักศึกษา วอล์คกิ้งสตรีท walking street เติมหวานป่ะ เค้กช็อคหน้านิ่ม',
           boothFee: 'สอบถามจุดจองล็อคหน้างาน',
           rules: ['จองล็อคเวลา 14:00 น. (บ่าย 2)', 'เริ่มตั้งร้านได้หลังเวลา 12:30 น.', 'เปิดขายเฉพาะวันอังคาร – พฤหัสบดี'],
           shops: [
             {
-              name: 'เติมหวานป่ะ',
+              name: 'เติมหวานป่ะ(เค้กตักและเบเกอรี่)',
               signature: 'เค้กช็อคหน้านิ่ม 25 บาท',
-              location: 'ใกล้ประตู 3',
+              location: 'ใกล้ประตู 3 (ลำดับที่ 9)',
               category: 'ขนมหวาน / เบเกอรี่',
               price: 'เริ่มต้น 25 บาท',
               featured: true
             }
+          ],
+          foodDirectoryUpdated: '23 ธันวาคม 2569',
+          foodDirectoryNote: 'รวบรวมเฉพาะร้านของกินเท่านั้น',
+          foodDirectory: [
+            "ก๋วยเตี๋ยวลุยสวน", "โรตีกรอบ (วัชรา)", "ข้าวเหนียวมะม่วง / ข้าวเหนียวทุเรียน", "ไส้กรอกยักษ์", "ทาร์ตไข่",
+            "เกี๊ยวซ่า 5 บาท", "ลูกชิ้นปลาทอด", "ยำ 10 บาท", "เติมหวานป่ะ(เค้กตักและเบเกอรี่)", "สเต็กแฮมเบอร์เกอร์",
+            "สลัดโรล", "โตเกียว", "มะพร้าวน้ำหอม", "หมึกไม้โต", "มิกซ์แม็ก ไก่ทอด ไก่เขย่า",
+            "หมูย่าง จิ้มแจ่ว นายบัง", "ขนมจีบ", "ผลไม้ปั่น", "โดนัทกุ้ง", "กุ้งย่าง",
+            "ไส้กรอกแฟนฟราย", "ข้าวปลาแกะ", "เค้ก 35 บาท", "ซูชิทาโก้", "กุ้ยช่าย",
+            "เคบับ", "หมูมะนาว", "ลูกชิ้นปิ้ง", "น้ำตาลสด", "กุ้งแช่น้ำปลา",
+            "แซลมอนย่าง", "ขนมไข่เต่า", "เต้าหู้ทอด", "ไส้กรอกอีสาน", "มะม่วง",
+            "ไก่ทอดหาดใหญ่", "บะหมี่", "เมี่ยงโรงสวน", "ลอดช่องสิงคโปร์", "ข้าวหมูกรอบ",
+            "ขนมบ้าบิ่น", "เนื้อย่างโคขุน", "ไอศกรีมทอด", "เบอร์เกอร์", "เครปเย็น",
+            "สตรอว์เบอร์รี่โยเกิร์ต", "สุกี้โรล", "หมูมะนาว", "ทาโกยากิ", "แพนเค้ก",
+            "เนื้อย่าง", "ร้านผัดเส้น", "ซูชิ", "ไก่ทอด", "ราเมง",
+            "ผลไม้สด", "กุ้งย่างชีส", "โดนัททอดเนย", "ยำ 10 บาท", "ยากิโซบะ",
+            "พิซซ่า", "เนื้อย่าง 6 บาท", "ทะเลทอด", "กระเพาะปลา", "มะม่วงน้ำปลาหวาน",
+            "กล้วยทอด", "โมจิครีมชีส", "ขนมรังผึ้ง", "กะเพราเข้าตา", "ไก่ทอดเกาหลี",
+            "ยำไข่หมึก", "บังเนื้อย่าง", "โรตีสายไหม", "ลูกชิ้นปลาเยาวราช", "เด็กอ้วนโตเกียว",
+            "ซูชิ", "ซูชิทาโก้", "อโวคาโด้ปั่น", "ผลไม้ปั่นไม่อั้น", "ไก่เขย่า",
+            "มันฝรั่งทอดกรอบ", "ไส้กรอกอีสาน", "เครปบูเร่", "กุ้งแช่น้ำปลา", "หม่าล่า",
+            "บาบีคิว", "เมี่ยงมาม่าเกาหลี", "หมูปิ้ง", "ขนมเบื้องบุญตา", "ยำขนมจีน",
+            "ไก่ทอดซอสเกาหลี", "ข้าวคลุกกะปิ", "ยำโบราณ", "โชคอำนวยซูชิ", "เมนูคราฟบะหมี่เย็น",
+            "ดูดนมอมมุก", "ทองม้วนสด", "ต้นกะเพรา", "ทะเลทอด", "รถโรงเรียนไมโล",
+            "สปาเก๊ตตี้ 49 บาท", "สตรอเบอร์รี่", "ผลไม้ปอก", "สโม้กกี้ไบท์", "เกี๊ยวต้ม",
+            "โอนิกิริ", "ไส้ย่างยัดไข่", "หมูกะถ้วย", "กะเพราพริกแห้ง", "เนื้อย่างลุยไฟ",
+            "กู๋พงษ์ลูกชิ้นชุบแป้งทอด", "ยำโบราณ", "ข้าวไก่ทอดราดซอส", "คอร์นด็อกชีส", "เกี๊ยวซ่า",
+            "มะม่วงน้ำปลาหวาน", "ทะเลดองยำแซ่บ", "ทอดมันกุ้ง", "หมี่ไก่ฉีก", "กุ้งเต้น",
+            "ถังหูลู่", "ป๊อปคอร์น", "ขนมไทย", "Pastry Land เบเกอรี่", "วิรุณหมูทอดน้ำปลา",
+            "ปอเปี๊ยะ", "แตงโมแกะ", "ยำขนมจีน", "ก๋วยเตี๋ยวลุยสวน", "ทอดมันปลากราย",
+            "ขนมจีบปั้นสด", "ส้มตำคนเมือง", "มันมั้ยล่ะ", "ไอศกรีมโยเกิร์ตเกล็ดหิมะ", "หมูสะเต๊ะ",
+            "หมึกย่าง", "ออริจินัลหมี่ไก่ฉีก", "ขนมปังแลบลิ้น", "หมูกระทะ", "ข้าวยำไก่แซ่บ",
+            "ขนมจีนน้ำยา", "ข้าวหมูทอด ข้าวปลาแกะ", "พิซซ่าโฮมเมด", "เฉาก๊วยนมสด", "ไดฟูกุ",
+            "Mr.Waffle", "Ducatim", "ก๋วยจั๊บหมูกรอบ"
           ]
         },
         {
@@ -2123,6 +2224,12 @@
         if (Array.isArray(m.shops) && m.shops.some(function (s) { return !!s.featured; })) {
           badges.push('<span class="badge featured">มีร้านแนะนำ ⭐</span>');
         }
+        if (m.recommended) {
+          badges.push('<span class="badge star-market">★ ตลาดที่แนะนำ</span>');
+        }
+        if (m.isModel) {
+          badges.push('<span class="badge model-market">🏆 ตลาดต้นแบบ</span>');
+        }
         return badges.join('');
       }
 
@@ -2661,9 +2768,29 @@
             '</div>';
         }
 
+        var foodDirHtml = '';
+        if (Array.isArray(m.foodDirectory) && m.foodDirectory.length > 0) {
+          var dirRows = m.foodDirectory.map(function (shopName, idx) {
+            return (
+              '<div class="shop-row-item" data-shop-name="' + escapeHtml(shopName.toLowerCase()) + '">' +
+                '<span class="shop-row-num">' + (idx + 1) + '</span>' +
+                '<span>' + escapeHtml(shopName) + '</span>' +
+              '</div>'
+            );
+          }).join('');
+          foodDirHtml =
+            '<div class="food-dir-box">' +
+              '<div class="shops-title" style="margin-bottom:2px;">🍜 รายชื่อร้านของกินในตลาด (' + m.foodDirectory.length + ' ร้าน)</div>' +
+              '<div class="food-dir-note">หมายเหตุ: ' + escapeHtml(m.foodDirectoryNote || 'รวบรวมเฉพาะร้านของกินเท่านั้น') + ' • อัปเดตล่าสุด ' + escapeHtml(m.foodDirectoryUpdated || '') + '</div>' +
+              '<input type="search" id="modalShopSearch" class="shop-search-input" placeholder="ค้นหาชื่อร้านในตลาด..." autocomplete="off" />' +
+              '<div class="shop-list-compact" id="modalShopList">' + dirRows + '</div>' +
+            '</div>';
+        }
+
         modalContent.innerHTML =
           '<div class="badge-row" style="margin-bottom:12px;">' + buildBadgesHtml(m) + '</div>' +
           shopsHtml +
+          foodDirHtml +
           '<div class="info-block"><div class="info-label">🕒 วันและเวลาเปิด–ปิด</div><div>' + escapeHtml(m.hours) + '</div></div>' +
           '<div class="info-block"><div class="info-label">✨ จุดเด่นและรายละเอียด</div><div>' + escapeHtml(m.areaNote) + '</div></div>' +
           '<div class="info-block"><div class="info-label">🅿️ ที่จอดรถ</div><div>' + escapeHtml(m.parkingNote) + '</div></div>' +
@@ -2675,6 +2802,18 @@
             '<button type="button" class="btn btn-share" data-action="share-market" data-id="' + m.id + '">📤 แชร์ / คัดลอกพิกัด</button>' +
             '<a href="' + mapsUrl + '" target="_blank" rel="noopener noreferrer" class="btn btn-map">🗺️ นำทาง Google Maps</a>' +
           '</div>';
+
+        var modalShopSearch = document.getElementById('modalShopSearch');
+        if (modalShopSearch) {
+          modalShopSearch.addEventListener('input', function () {
+            var kw = modalShopSearch.value.trim().toLowerCase();
+            var rows = modalContent.querySelectorAll('#modalShopList .shop-row-item');
+            rows.forEach(function (row) {
+              var nm = row.getAttribute('data-shop-name') || '';
+              row.style.display = (!kw || nm.indexOf(kw) !== -1) ? 'flex' : 'none';
+            });
+          });
+        }
 
         modalBackdrop.classList.add('open');
       }
